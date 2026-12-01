@@ -707,12 +707,15 @@ function updateTotalCounter() {
     if (counter) counter.textContent = total.toLocaleString();
 }
 
+// Escape sheet text before it goes into HTML (blocks code injection via the public form)
+function esc(s) { return String(s == null ? '' : s).replace(/[<>"]/g, c => ({'<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+
 function buildTooltip(names) {
     if (!names || !names.length) return '';
     const SHOW_MAX = 8;
     const displayed = names.slice(0, SHOW_MAX);
     const extra = names.length - SHOW_MAX;
-    const nameRows = displayed.map(n => `<div class="batchmate-name">${n}</div>`).join('');
+    const nameRows = displayed.map(n => `<div class="batchmate-name">${esc(n)}</div>`).join('');
     const moreRow = extra > 0 ? `<div class="batchmate-more">+${extra} more batchmate${extra > 1 ? 's' : ''}</div>` : '';
     return `
         <div class="batchmate-tooltip">

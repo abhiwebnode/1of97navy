@@ -35,7 +35,6 @@
     link({ rel: 'icon',             type: 'image/png',    sizes: '32x32', href: 'icons/icon-32x32.png' });
     link({ rel: 'icon',             type: 'image/png',    sizes: '16x16', href: 'icons/icon-16x16.png' });
     link({ rel: 'apple-touch-icon', sizes: '180x180',     href: 'icons/icon-192x192.png' });
-    link({ rel: 'mask-icon',        href: 'icons/safari-pinned-tab.svg', color: '#C9A84C' });
     link({ rel: 'manifest',         href: 'manifest.json' });
 
     // ── Hreflang & Sitemap ───────────────────────────────────────────
@@ -51,11 +50,11 @@
     link({ rel: 'preconnect',   href: 'https://www.googletagmanager.com' });
 
     // ── config.js (Synchronous maintenance check) ────────────────────
+    // document.write loads it as a blocking script, so the maintenance
+    // redirect runs before the page is drawn and SITE_CONFIG is ready
+    // for footer.js / nav.js.
     if (typeof SITE_CONFIG === 'undefined') {
-        var configScript = document.createElement('script');
-        configScript.src = 'js/config.js';
-        configScript.async = false;
-        head.insertBefore(configScript, head.firstChild);
+        document.write('<script src="/js/config.js"><\/script>');
     }
 
     // ── Google Analytics (gtag.js) ───────────────────────────────────

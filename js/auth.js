@@ -30,6 +30,12 @@ var NavAuth = (function () {
         try { localStorage.removeItem(STORAGE_KEY); } catch(e) {}
     }
 
+    function _esc(s) {
+        return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+            return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+        });
+    }
+
     function _updateNavbar(user) {
         var attempts = 0;
         var poll = setInterval(function () {
@@ -42,9 +48,9 @@ var NavAuth = (function () {
                     clearInterval(poll);
                     loginBtn.outerHTML =
                         '<div class="nav-user-badge" id="nav-user-badge">' +
-                            '<img src="' + (user.picture || '') + '" alt="' + user.name + '" ' +
-                                 'onerror="this.src=\'https://ui-avatars.com/api/?name=' + encodeURIComponent(user.name) + '&background=1B3A6B&color=C9A84C&size=32\'">' +
-                            '<span class="nav-user-name">' + user.name.split(' ')[0] + '</span>' +
+                            '<img src="' + _esc(user.picture || '') + '" alt="' + _esc(user.name) + '" ' +
+                                 'onerror="this.src=\'https://ui-avatars.com/api/?name=' + encodeURIComponent(user.name).replace(/'/g, '%27') + '&background=1B3A6B&color=C9A84C&size=32\'">' +
+                            '<span class="nav-user-name">' + _esc(user.name.split(' ')[0]) + '</span>' +
                             '<button class="nav-signout-btn" onclick="NavAuth.signOut()" title="Sign Out">' +
                                 '<i class="fa fa-sign-out-alt"></i>' +
                             '</button>' +
@@ -129,8 +135,9 @@ var NavAuth = (function () {
                 callback(_verifiedCache.has(email.toLowerCase()));
             })
             .catch(function() {
-                console.warn('NavAuth: Directory verification failed — allowing login');
-                callback(true);
+                // Fail closed: if the directory can't be checked, don't log anyone in
+                console.warn('NavAuth: Directory verification failed — login blocked');
+                alert('Could not verify your membership right now. Please check your internet connection and try again.');
             });
     }
 
