@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Member Directory — Indian Navy 1/97 Batch</title>
+    <meta name="description" content="Official Member Directory of the Indian Navy 1/97 Batch veterans. Search and reconnect with batchmates by name, branch, trade, or ship.">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="1/97 Batch — Indian Navy Veterans">
+    <meta property="og:title" content="Member Directory — Indian Navy 1/97 Batch">
+    <meta property="og:description" content="Official Member Directory of the Indian Navy 1/97 Batch veterans. Search and reconnect with batchmates by name, branch, trade, or ship.">
+    <meta property="og:image" content="https://www.1of97navy.in/img/og-image.jpg">
+    <meta property="og:locale" content="en_IN">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@1of97navy">
+    <meta name="twitter:title" content="Member Directory — Indian Navy 1/97 Batch">
+    <meta name="twitter:description" content="Official Member Directory of the Indian Navy 1/97 Batch veterans. Search and reconnect with batchmates by name, branch, trade, or ship.">
+    <meta name="twitter:image" content="https://www.1of97navy.in/img/og-image.jpg">
+
+    <!-- Consolidated Stylesheet -->
+    <link href="css/all.css" rel="stylesheet">
+
+    <!-- Page-Specific Styles -->
+    <style>
+        .filter-bar {
+            background: #fff;
+            border-radius: 10px;
+            box-shadow: 0 2px 16px rgba(27,58,107,.08);
+            padding: 1.25rem;
+            margin-bottom: 1.5rem;
+        }
+        .search-wrap { position: relative; }
+        .search-wrap i {
+            position: absolute;
+            left: .85rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #aaa;
+            font-size: .85rem;
+        }
+        .search-input {
+            width: 100%;
+            padding: .65rem .75rem .65rem 2.25rem;
+            border: 1.5px solid #dde3ef;
+            border-radius: 6px;
+            font-size: .88rem;
+            font-family: 'Inter', sans-serif;
+            outline: none;
+            transition: .2s;
+        }
+        .search-input:focus { border-color: var(--primary); }
+        .filter-select {
+            width: 100%;
+            padding: .65rem .75rem;
+            border: 1.5px solid #dde3ef;
+            border-radius: 6px;
+            font-size: .85rem;
+            font-family: 'Inter', sans-serif;
+            color: #444;
+            outline: none;
+            background: #fff;
+            transition: .2s;
+        }
+        .filter-select:focus { border-color: var(--primary); }
+        .results-info {
+            font-size: .82rem;
+            color: #888;
+            margin-bottom: 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .results-info strong { color: var(--primary); }
+        .member-card {
+            background: #fff;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 2px 16px rgba(27,58,107,.07);
+            transition: .3s;
+            border-top: 3px solid var(--gold);
+            height: 100%;
+        }
+        .member-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 28px rgba(27,58,107,.14);
+        }
+        .card-top {
+            padding: 1.25rem 1.25rem .75rem;
+            display: flex;
+            gap: 1rem;
+            align-items: flex-start;
+        }
+        .member-photo {
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--gold);
+            flex-shrink: 0;
+            background: var(--secondary);
+        }
+        .member-initials {
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            border: 2px solid var(--gold);
+            flex-shrink: 0;
+            background: var(--secondary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Saira', sans-serif;
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+        .member-name {
+            font-weight: 700;
+            font-size: .97rem;
+            color: var(--dark);
+            margin-bottom: .2rem;
+            line-height: 1.3;
+        }
+        .member-rank {
+            font-size: .75rem;
+            color: var(--primary);
+            font-weight: 600;
+        }
+        .status-badge {
+            display: inline-block;
+            font-size: .62rem;
+            font-weight: 600;
+            padding: .15rem .5rem;
+            border-radius: 10px;
+            margin-top: .3rem;
+            letter-spacing: .05em;
+            text-transform: uppercase;
+        }
+        .status-retired { background: #fef3cd; color: #856404; }
+        .status-serving { background: #d1f0e0; color: #155724; }
+        .card-details {
+            padding: .5rem 1.25rem 1rem;
+            border-top: 1px solid #f0f3fa;
+            display: flex;
+            flex-direction: column;
+            gap: .4rem;
+        }
+        .detail-row {
+            display: flex;
+            align-items: center;
+            gap: .5rem;
+            font-size: .8rem;
+            color: #666;
+        }
+        .detail-row i {
+            width: 14px;
+            color: var(--gold);
+            font-size: .75rem;
+            flex-shrink: 0;
+        }
+        .trade-pill {
+            display: inline-block;
+            background: var(--secondary);
+            color: var(--primary);
+            font-size: .68rem;
+            font-weight: 600;
+            padding: .2rem .6rem;
+            border-radius: 10px;
+        }
+        .dir-spinner {
+            width: 36px; height: 36px;
+            border: 3px solid #eee;
+            border-top-color: var(--primary);
+            border-radius: 50%;
+            animation: dspin .7s linear infinite;
+            margin: 0 auto 1rem;
+        }
+        @keyframes dspin { to { transform: rotate(360deg); } }
+    </style>
+
+    <!-- Global Head Injector -->
+    <script src="js/header.js?v=20261201c"></script>
+</head>
+<body data-page="members">
+
+<div id="spinner" class="show bg-white position-fixed translate-middle w-100 vh-100 top-50 start-50 d-flex align-items-center justify-content-center">
+    <div class="spinner-grow text-primary" role="status"></div>
+</div>
+
+<!-- Navbar -->
+<div id="nav-placeholder"></div>
+<script src="js/nav.js?v=20261201c"></script>
+
+<!-- Page Header -->
+<div class="page-header text-center text-white">
+    <div class="container">
+        <span class="hero-badge">Indian Navy · 1/97 Batch</span>
+        <h1 class="display-5 mt-2 mb-3">Member Directory</h1>
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb justify-content-center mb-0">
+                <li class="breadcrumb-item"><a href="index.html" class="text-white-50">Home</a></li>
+                <li class="breadcrumb-item active text-white">Member Directory</li>
+            </ol>
+        </nav>
+    </div>
+</div>
+
+<!-- Directory Section -->
+<div class="container py-5">
+
+    <!-- Count + Add yourself CTA -->
+    <div class="d-flex flex-column flex-md-row align-items-center justify-content-between mb-4 gap-3">
+        <div>
+            <span class="hero-badge" id="total-badge" style="border-color:var(--primary);color:var(--primary);">
+                Loading members...
+            </span>
+        </div>
+        <a href="https://docs.google.com/forms/d/e/1FAIpQLScYryCeRfNKNB2w4SrFzJbjQvI4JeBfpDGwBDWF4aZvbYWFuA/viewform?usp=header" target="_blank" class="btn btn-primary py-2 px-4">
+            <i class="fa fa-user-plus me-2"></i>Add Yourself to Directory
+        </a>
+    </div>
+
+    <!-- Search & Filter Bar -->
+    <div class="filter-bar">
+        <div class="row g-3 align-items-end">
+            <div class="col-12 col-md-5">
+                <label class="form-label small fw-semibold text-muted mb-1">Search Shipmates</label>
+                <div class="search-wrap">
+                    <i class="fa fa-search"></i>
+                    <input type="text" class="search-input" id="search-input"
+                           placeholder="Name, ship, city, trade...">
+                </div>
+            </div>
+            <div class="col-6 col-md-3">
+                <label class="form-label small fw-semibold text-muted mb-1">Filter by Trade</label>
+                <select class="filter-select" id="filter-trade">
+                    <option value="">All Trades</option>
+                </select>
+            </div>
+            <div class="col-6 col-md-2">
+                <label class="form-label small fw-semibold text-muted mb-1">Division</label>
+                <select class="filter-select" id="filter-division">
+                    <option value="">All Divisions</option>
+                </select>
+            </div>
+            <div class="col-6 col-md-2">
+                <label class="form-label small fw-semibold text-muted mb-1">Status</label>
+                <select class="filter-select" id="filter-status">
+                    <option value="">All</option>
+                    <option value="Retired">Retired</option>
+                    <option value="Serving">Serving</option>
+                </select>
+            </div>
+            <div class="col-12 col-md-2">
+                <button class="btn btn-outline-primary w-100" id="clear-btn">
+                    <i class="fa fa-times me-1"></i> Clear
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Results info -->
+    <div class="results-info">
+        <span id="results-count">Loading...</span>
+        <span class="d-none d-md-inline" style="font-size:.75rem;color:#bbb;">
+            Data self-reported by members · Updates automatically
+        </span>
+    </div>
+
+    <!-- Cards Grid -->
+    <div class="row g-4" id="directory-grid">
+        <div class="col-12 text-center py-5">
+            <div class="dir-spinner"></div>
+            <div class="text-muted small">Loading shipmates...</div>
+        </div>
+    </div>
+
+</div>
+
+<!-- Footer -->
+<div id="footer-placeholder"></div>
+<script src="js/footer.js?v=20261201c"></script>
+
+<!-- Scripts -->
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.1/jquery.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="lib/wow/wow.js"></script>
+<script src="lib/easing/easing.min.js"></script>
+<script src="lib/waypoints/waypoints.min.js"></script>
+<script src="lib/owlcarousel/owl.carousel.min.js"></script>
+<script src="js/main.js?v=20261201c"></script>
+
+<script>
+// ── Members-only directory data (via js/auth.js) ─────────────────────
+function directoryCSV() {
+    return new Promise((resolve, reject) => {
+        const go = () => NavAuth.getDirectoryCSV().then(resolve, reject);
+        if (typeof NavAuth !== 'undefined') go();
+        else document.addEventListener('navauth:ready', go, { once: true });
+    });
+}
+function loginBoxHTML(page) {
+    return `<div class="state-box text-center py-5">
+        <i class="fa fa-lock fa-3x mb-3 d-block" style="color:#dde3ef;"></i>
+        <h5 class="text-muted">Members only</h5>
+        <p class="small text-muted">Log in with the Google account you used in the directory form to view batchmates' details.</p>
+        <a href="login.html?next=${page}" class="btn btn-primary py-2 px-4 mt-2">Member Login</a>
+    </div>`;
+}
+
+// ── Column name mapping ───────────────────────────────────────────────
+const FIELD = {
+    name:     'Full Name',
+    rank:     'Last Rank',
+    trade:    'Trade / Branch',
+    ship:     'Last Ship / Establishment',
+    city:     'Current City',
+    state:    'Current State',
+    status:   'Status',
+    photo:    'Your Photo',
+    note:     "Anything you'd like to add?",
+    phone:    'Phone/Mobile Number (If Feeded it will be Shown to Public)',
+    email:    'Email ID   (If Feeded it will be Shown to Public)',
+    division: 'Division at INS Chilka'
+};
+
+// ── State ─────────────────────────────────────────────────────────────
+let allMembers = [];
+let COL = {};
+
+// ── Parse CSV ─────────────────────────────────────────────────────────
+function parseCSV(text) {
+    const lines = text.trim().split('\n');
+    if (lines.length < 2) return [];
+
+    const headers = parseCSVLine(lines[0]);
+    Object.keys(FIELD).forEach(key => {
+        COL[key] = headers.findIndex(h => h.trim() === FIELD[key]);
+    });
+
+    return lines.slice(1)
+        .filter(line => line.trim())
+        .map((line, i) => {
+            const cols = parseCSVLine(line);
+            const get  = key => COL[key] >= 0 ? esc((cols[COL[key]] || '').trim()) : '';
+            return {
+                id:       i + 1,
+                name:     get('name'),
+                rank:     get('rank'),
+                trade:    get('trade'),
+                ship:     get('ship'),
+                city:     get('city'),
+                state:    get('state'),
+                status:   get('status') || 'Retired',
+                photo:    convertDriveUrl(get('photo')),
+                note:     get('note'),
+                phone:    get('phone'),
+                email:    get('email'),
+                division: get('division')
+            };
+        })
+        .filter(m => m.name);
+}
+
+// Escape sheet text before it goes into HTML (blocks code injection via the public form)
+function esc(s) { return String(s == null ? '' : s).replace(/[<>"]/g, c => ({'<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+
+function parseCSVLine(line) {
+    const result = [];
+    let current = '';
+    let inQuotes = false;
+    for (let i = 0; i < line.length; i++) {
+        const ch = line[i];
+        if (ch === '"') {
+            inQuotes = !inQuotes;
+        } else if (ch === ',' && !inQuotes) {
+            result.push(current);
+            current = '';
+        } else {
+            current += ch;
+        }
+    }
+    result.push(current);
+    return result;
+}
+
+// ── Convert Google Drive URL → embeddable thumbnail ───────────────────
+function convertDriveUrl(url) {
+    if (!url) return '';
+    let match = url.match(/[?&]id=([^&]+)/);
+    if (match) return `https://lh3.googleusercontent.com/d/${match[1]}`;
+    match = url.match(/\/d\/([^\/]+)/);
+    if (match) return `https://lh3.googleusercontent.com/d/${match[1]}`;
+    return url;
+}
+
+// ── Populate Trade filter dynamically ────────────────────────────────
+function populateTradeFilter(members) {
+    const trades = [...new Set(members.map(m => m.trade).filter(Boolean))].sort();
+    const sel = document.getElementById('filter-trade');
+    trades.forEach(t => {
+        const opt = document.createElement('option');
+        opt.value = t;
+        opt.innerHTML = t;
+        sel.appendChild(opt);
+    });
+}
+
+// ── Populate Division filter dynamically ──────────────────────────────
+function populateDivisionFilter(members) {
+    const divisions = [...new Set(members.map(m => m.division).filter(Boolean))].sort();
+    const sel = document.getElementById('filter-division');
+    divisions.forEach(d => {
+        const opt = document.createElement('option');
+        opt.value = d;
+        opt.innerHTML = d + ' Division';
+        sel.appendChild(opt);
+    });
+}
+
+// ── Render Cards ──────────────────────────────────────────────────────
+function renderCards(members) {
+    const grid  = document.getElementById('directory-grid');
+    const count = document.getElementById('results-count');
+
+    if (members.length === 0) {
+        grid.innerHTML = `
+            <div class="col-12 text-center py-5">
+                <i class="fa fa-search fa-3x mb-3 d-block" style="color:#dde3ef;"></i>
+                <h5 class="text-muted">No shipmates found</h5>
+                <p class="small text-muted">Try a different search or clear the filters.</p>
+            </div>`;
+        count.innerHTML = '<strong>0</strong> members found';
+        return;
+    }
+
+    count.innerHTML = `Showing <strong>${members.length}</strong> of <strong>${allMembers.length}</strong> members`;
+
+    grid.innerHTML = members.map(m => {
+        const initials   = m.name.split(' ').map(w => w[0]).slice(0, 2).join('').toUpperCase();
+        const statusClass = m.status === 'Serving' ? 'status-serving' : 'status-retired';
+
+        const photoEl = m.photo
+            ? `<img class="member-photo" src="${m.photo}" alt="${m.name}"
+                    onerror="this.outerHTML='<div class=member-initials>${initials}</div>'">`
+            : `<div class="member-initials">${initials}</div>`;
+
+        const divisionEl = m.division
+            ? `<div class="detail-row">
+                   <i class="fa fa-flag"></i>
+                   <span>${m.division} Division</span>
+               </div>` : '';
+
+        const noteEl = m.note
+            ? `<div class="detail-row mt-1">
+                   <i class="fa fa-quote-left"></i>
+                   <span class="fst-italic" style="font-size:.75rem;color:#888;">${m.note}</span>
+               </div>` : '';
+
+        const phoneEl = m.phone
+            ? `<div class="detail-row">
+                   <i class="fa fa-phone"></i>
+                   <a href="tel:${m.phone}" style="color:#666;text-decoration:none;">${m.phone}</a>
+               </div>` : '';
+
+        const emailEl = m.email
+            ? `<div class="detail-row">
+                   <i class="fa fa-envelope"></i>
+                   <a href="mailto:${m.email}" style="color:#666;text-decoration:none;font-size:.75rem;word-break:break-all;">${m.email}</a>
+               </div>` : '';
+
+        const contactDivider = (m.phone || m.email)
+            ? `<div style="border-top:1px dashed #f0f3fa;margin:.4rem 0;"></div>` : '';
+
+        return `
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3">
+            <div class="member-card">
+                <div class="card-top">
+                    ${photoEl}
+                    <div class="member-info" style="flex:1;min-width:0;">
+                        <div class="member-name">${m.name}</div>
+                        <div class="member-rank">${m.rank}</div>
+                        <span class="status-badge ${statusClass}">${m.status}</span>
+                    </div>
+                </div>
+                <div class="card-details">
+                    <div class="detail-row">
+                        <i class="fa fa-ship"></i>
+                        <span>${m.ship}</span>
+                    </div>
+                    <div class="detail-row">
+                        <i class="fa fa-map-marker-alt"></i>
+                        <span>${m.city}, ${m.state}</span>
+                    </div>
+                    <div class="detail-row">
+                        <i class="fa fa-tools"></i>
+                        <span class="trade-pill">${m.trade}</span>
+                    </div>
+                    ${divisionEl}
+                    ${noteEl}
+                    ${contactDivider}
+                    ${phoneEl}
+                    ${emailEl}
+                </div>
+            </div>
+        </div>`;
+    }).join('');
+}
+
+// ── Filter ────────────────────────────────────────────────────────────
+function applyFilters() {
+    const query    = document.getElementById('search-input').value.toLowerCase().trim();
+    const trade    = document.getElementById('filter-trade').value;
+    const status   = document.getElementById('filter-status').value;
+    const division = document.getElementById('filter-division').value;
+
+    const filtered = allMembers.filter(m => {
+        const matchSearch   = !query || [m.name, m.ship, m.city, m.state, m.trade, m.rank, m.division]
+            .some(f => f && f.toLowerCase().includes(query));
+        const matchTrade    = !trade    || m.trade    === trade;
+        const matchStatus   = !status   || m.status   === status;
+        const matchDivision = !division || m.division === division;
+        return matchSearch && matchTrade && matchStatus && matchDivision;
+    });
+
+    renderCards(filtered);
+}
+
+// ── Fetch & Init ──────────────────────────────────────────────────────
+async function loadMembers() {
+    try {
+        const text = await directoryCSV();
+        allMembers = parseCSV(text);
+
+        document.getElementById('total-badge').textContent =
+            `${allMembers.length} member${allMembers.length !== 1 ? 's' : ''} in directory`;
+
+        populateTradeFilter(allMembers);
+        populateDivisionFilter(allMembers);
+        applyFilters();
+
+    } catch(e) {
+        if (e && e.message === 'login') {
+            document.getElementById('directory-grid').innerHTML =
+                `<div class="col-12">${loginBoxHTML('directory.html')}</div>`;
+            document.getElementById('total-badge').textContent = 'Members only';
+            return;
+        }
+        document.getElementById('directory-grid').innerHTML = `
+            <div class="col-12 text-center py-5">
+                <i class="fa fa-exclamation-circle fa-3x mb-3 d-block" style="color:#dde3ef;"></i>
+                <h5 class="text-muted">Could not load member data</h5>
+                <p class="small text-muted">Please try refreshing the page.</p>
+            </div>`;
+        document.getElementById('total-badge').textContent = 'Error loading data';
+    }
+}
+
+// ── Event Listeners ───────────────────────────────────────────────────
+document.getElementById('clear-btn').addEventListener('click', () => {
+    document.getElementById('search-input').value    = '';
+    document.getElementById('filter-trade').value    = '';
+    document.getElementById('filter-status').value   = '';
+    document.getElementById('filter-division').value = '';
+    applyFilters();
+});
+document.getElementById('search-input').addEventListener('input',  applyFilters);
+document.getElementById('filter-trade').addEventListener('change', applyFilters);
+document.getElementById('filter-status').addEventListener('change', applyFilters);
+document.getElementById('filter-division').addEventListener('change', applyFilters);
+
+loadMembers();
+</script>
+</body>
+</html>

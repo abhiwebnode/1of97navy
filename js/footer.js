@@ -84,6 +84,13 @@
                 Built by <a href="' + burl + '" target="_blank" class="text-white-50">' + bname + '</a>\
                 for the 1/97 Batch.\
             </p>\
+            <p class="mb-0 mt-2">\
+                <a href="/privacy.html" class="text-white-50">Privacy Policy</a> &middot;\
+                <a href="/terms.html" class="text-white-50">Terms of Use &amp; Disclaimer</a>\
+            </p>\
+            <p class="mb-0 mt-2" style="font-size:.75rem;opacity:.75;">\
+                Unofficial community website of batch veterans &mdash; not affiliated with the Indian Navy or the Ministry of Defence.\
+            </p>\
         </div>\
     </div>\
 </div>\
