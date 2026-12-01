@@ -325,8 +325,14 @@ function showLoggedOut() {
     initGooglePrompt();
 }
 
+// Where to go after sign-in, e.g. login.html?next=ships.html (only plain local pages allowed)
+function getNextPage() {
+    var next = new URLSearchParams(window.location.search).get('next') || '';
+    return /^[a-z0-9-]+\.html$/i.test(next) ? next : null;
+}
+
 function onGoogleSignIn(response) {
-    NavAuth.handleCredential(response, null);
+    NavAuth.handleCredential(response, getNextPage());
 }
 
 function triggerSignIn() {

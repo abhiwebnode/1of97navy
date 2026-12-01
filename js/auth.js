@@ -4,6 +4,7 @@
 
 const GOOGLE_CLIENT_ID = '500661556440-th99atls21okui7ilhggf06dulkcrnua.apps.googleusercontent.com';
 const STORAGE_KEY      = 'navy_google_user';
+const TOKEN_KEY        = 'navy_google_token'; // Google sign-in proof, sent to the Ships script
 
 var NavAuth = (function () {
     var _user = null; // { name, email, picture }
@@ -27,7 +28,7 @@ var NavAuth = (function () {
     }
 
     function _clearStorage() {
-        try { localStorage.removeItem(STORAGE_KEY); } catch(e) {}
+        try { localStorage.removeItem(STORAGE_KEY); localStorage.removeItem(TOKEN_KEY); } catch(e) {}
     }
 
     function _esc(s) {
@@ -188,6 +189,7 @@ var NavAuth = (function () {
 
                 _user = pendingUser;
                 _saveToStorage(_user);
+                try { localStorage.setItem(TOKEN_KEY, response.credential); } catch(e) {}
                 _updateNavbar(_user);
 
                 document.dispatchEvent(new CustomEvent('navauth:login', { detail: { user: _user } }));
@@ -212,6 +214,23 @@ var NavAuth = (function () {
 
             document.dispatchEvent(new CustomEvent('navauth:signout', { detail: {} }));
             window.location.reload();
+        },
+
+        // Returns the Google sign-in token if it is still valid (they last ~1 hour), else null
+        getToken: function () {
+            try {
+                var t = localStorage.getItem(TOKEN_KEY);
+                if (!t) return null;
+                var p = _parseJwt(t);
+                if (!p || !p.exp || p.exp * 1000 < Date.now() + 60000) return null;
+                return t;
+            } catch(e) { return null; }
+        },
+
+        // Forget the local login without reloading (used before asking to sign in again)
+        clearLocal: function () {
+            _clearStorage();
+            _user = null;
         },
 
         getUser: function () { 
