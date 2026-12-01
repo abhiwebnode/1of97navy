@@ -53,8 +53,12 @@
     // document.write loads it as a blocking script, so the maintenance
     // redirect runs before the page is drawn and SITE_CONFIG is ready
     // for footer.js / nav.js.
+    // Same version tag as this file (pages load js/header.js?v=...), so a site
+    // update always loads the matching config.js instead of an old cached copy.
     if (typeof SITE_CONFIG === 'undefined') {
-        document.write('<script src="/js/config.js"><\/script>');
+        var cs  = document.currentScript;
+        var ver = (cs && cs.src.indexOf('?') !== -1) ? cs.src.split('?')[1] : '';
+        document.write('<script src="/js/config.js' + (ver ? '?' + ver : '') + '"><\/script>');
     }
 
     // ── Google Analytics (gtag.js) ───────────────────────────────────
