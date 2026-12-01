@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+Disallow: /backup/
+Disallow: /maintenance.html
+Disallow: /offlinex.html
+Disallow: /profile.html
+Disallow: /zohoverify/
+
+Sitemap: https://www.1of97navy.in/sitemap.xml

@@ -1,14 +1,15 @@
-const CACHE_NAME = 'navy-1-97-static-v3';
-const OFFLINE_URL = '/offline.html';
+const CACHE_NAME = 'navy-1-97-static-v4';
+const OFFLINE_URL = '/offlinex.html';
 
 // Core static assets and HTML pages to precache on install
 const STATIC_ASSETS = [
   '/',
   '/index.html',
-  '/offline.html',
+  '/offlinex.html',
   '/directory.html',
   '/memorial.html',
   '/manifest.json',
+  '/css/all.css',
   '/css/style.css',
   '/css/navy.css', 
   '/css/bootstrap.min.css',  

@@ -332,7 +332,7 @@ function parseCSV(text) {
         .filter(line => line.trim())
         .map((line, i) => {
             const cols = parseCSVLine(line);
-            const get  = key => COL[key] >= 0 ? (cols[COL[key]] || '').trim() : '';
+            const get  = key => COL[key] >= 0 ? esc((cols[COL[key]] || '').trim()) : '';
             return {
                 id:       i + 1,
                 name:     get('name'),
@@ -351,6 +351,9 @@ function parseCSV(text) {
         })
         .filter(m => m.name);
 }
+
+// Escape sheet text before it goes into HTML (blocks code injection via the public form)
+function esc(s) { return String(s == null ? '' : s).replace(/[<>"]/g, c => ({'<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
 
 function parseCSVLine(line) {
     const result = [];
@@ -388,7 +391,7 @@ function populateTradeFilter(members) {
     trades.forEach(t => {
         const opt = document.createElement('option');
         opt.value = t;
-        opt.textContent = t;
+        opt.innerHTML = t;
         sel.appendChild(opt);
     });
 }
@@ -400,7 +403,7 @@ function populateDivisionFilter(members) {
     divisions.forEach(d => {
         const opt = document.createElement('option');
         opt.value = d;
-        opt.textContent = d + ' Division';
+        opt.innerHTML = d + ' Division';
         sel.appendChild(opt);
     });
 }

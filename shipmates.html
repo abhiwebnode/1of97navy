@@ -305,7 +305,7 @@ async function loadData() {
 
     allMembers = lines.slice(1).filter(l => l.trim()).map((line, i) => {
         const c   = parseCSVLine(line);
-        const get = key => COL[key] >= 0 ? (c[COL[key]] || '').trim() : '';
+        const get = key => COL[key] >= 0 ? esc((c[COL[key]] || '').trim()) : '';
         return {
             name:     get('name'),
             rank:     get('rank'),
@@ -324,6 +324,9 @@ async function loadData() {
 
     loaded = true;
 }
+
+// Escape sheet text before it goes into HTML (blocks code injection via the public form)
+function esc(s) { return String(s == null ? '' : s).replace(/[<>"]/g, c => ({'<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
 
 function parseCSVLine(line) {
     const result = []; let cur = ''; let inQ = false;

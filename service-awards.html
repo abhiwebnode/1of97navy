@@ -385,17 +385,20 @@ function parseCSV(text) {
         const c = parseCSVLine(line);
         return {
             id:          i + 1,
-            name:        (c[COL.name]        || '').trim(),
-            rank:        (c[COL.rank]        || '').trim(),
-            trade:       (c[COL.trade]       || '').trim(),
-            award:       (c[COL.award]       || '').trim(),
-            year:        (c[COL.year]        || '').trim(),
-            presentedBy: (c[COL.presentedBy] || '').trim(),
-            citation:    (c[COL.citation]    || '').trim(),
-            photo:       convertDriveUrl((c[COL.photo] || '').trim())
+            name:        esc((c[COL.name] || '').trim()),
+            rank:        esc((c[COL.rank] || '').trim()),
+            trade:       esc((c[COL.trade] || '').trim()),
+            award:       esc((c[COL.award] || '').trim()),
+            year:        esc((c[COL.year] || '').trim()),
+            presentedBy: esc((c[COL.presentedBy] || '').trim()),
+            citation:    esc((c[COL.citation] || '').trim()),
+            photo:       convertDriveUrl(esc((c[COL.photo] || '').trim()))
         };
     }).filter(a => a.name && a.award);
 }
+
+// Escape sheet text before it goes into HTML (blocks code injection via the public form)
+function esc(s) { return String(s == null ? '' : s).replace(/[<>"]/g, c => ({'<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
 
 function parseCSVLine(line) {
     const result = []; let cur = ''; let inQ = false;

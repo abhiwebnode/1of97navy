@@ -351,7 +351,7 @@ function parseCSV(text) {
     const lines = text.trim().split('\n');
     return lines.slice(1).filter(l => l.trim()).map((line, i) => {
         const c = parseCSVLine(line);
-        const get = idx => (c[idx] || '').trim();
+        const get = idx => esc((c[idx] || '').trim());
         return {
             id:     i + 1,
             name:   get(COL.name),
@@ -367,6 +367,9 @@ function parseCSV(text) {
         };
     }).filter(r => r.name && r.sector);
 }
+
+// Escape sheet text before it goes into HTML (blocks code injection via the public form)
+function esc(s) { return String(s == null ? '' : s).replace(/[<>"]/g, c => ({'<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
 
 function parseCSVLine(line) {
     const result = []; let cur = ''; let inQ = false;
@@ -401,7 +404,7 @@ function populateSectorTabs() {
         const btn   = document.createElement('button');
         btn.className    = 'sector-tab';
         btn.dataset.sector = s.name;
-        btn.textContent  = `${s.icon} ${s.name} (${count})`;
+        btn.innerHTML    = `${s.icon} ${s.name} (${count})`;
         container.appendChild(btn);
     });
 }
@@ -411,7 +414,7 @@ function populateStateFilter() {
     const sel    = document.getElementById('filter-state');
     states.forEach(st => {
         const opt = document.createElement('option');
-        opt.value = opt.textContent = st;
+        opt.value = st; opt.innerHTML = st;
         sel.appendChild(opt);
     });
 }
