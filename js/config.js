@@ -46,7 +46,7 @@ var SITE_CONFIG = {
         Facebook:  'https://www.facebook.com/1of97navy',
         X:  'https://x.com/1of97navy',
         instagram: 'https://www.instagram.com/1of97navy',
-		YouTube: 'https://www.youtube.com/1of97navy'
+		YouTube: 'https://www.youtube.com/@1of97navy'
     },
 
     // ── Copyright ─────────────────────────────────────────────────────

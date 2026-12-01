@@ -52,7 +52,7 @@ var html = '\
             <a class="text-white-50 ms-3" href="https://www.facebook.com/1of97navy"><i class="fab fa-facebook-f"></i></a>\
             <a class="text-white-50 ms-3" href="https://www.instagram.com/1of97navy"><i class="fab fa-instagram"></i></a>\
 			<a class="text-white-50 ms-3" href="https://x.com/1of97navy"><i class="fab fa-twitter"></i></a>\
-			<a class="text-white-50 ms-3" href="https://www.youtube.com/1of97navy"><i class="fab fa-youtube"></i></a>\
+			<a class="text-white-50 ms-3" href="https://www.youtube.com/@1of97navy"><i class="fab fa-youtube"></i></a>\
         </div>\
     </div>\
     <nav class="navbar navbar-expand-lg navbar-dark py-lg-0 px-lg-5">\
