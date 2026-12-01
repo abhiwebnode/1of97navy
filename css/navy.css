@@ -140,6 +140,7 @@ footer .footer-motto { color: rgba(255,255,255,.5); font-size: .82rem; font-styl
 .btn-login:hover { background: var(--gold); color: var(--dark) !important; }
 
 /*** Page Header ***/
+.page-header h1 { color: #fff; }   /* title was dark-on-dark */
 .page-header { 
     background: linear-gradient(rgba(11,30,61,.88), rgba(11,30,61,.88)), url(../img/carousel-1.jpg) center/cover no-repeat; 
     padding-top: 10rem; 
