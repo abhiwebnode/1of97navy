@@ -5,6 +5,7 @@
 const GOOGLE_CLIENT_ID = '500661556440-th99atls21okui7ilhggf06dulkcrnua.apps.googleusercontent.com';
 const STORAGE_KEY      = 'navy_google_user';
 const TOKEN_KEY        = 'navy_google_token'; // Google sign-in proof, sent to the Ships script
+const SESSION_KEY      = 'navy_session';      // 30-day member session from the directory script
 
 var NavAuth = (function () {
     var _user = null; // { name, email, picture }
@@ -14,7 +15,8 @@ var NavAuth = (function () {
             var stored = localStorage.getItem(STORAGE_KEY);
             if (stored) {
                 var parsed = JSON.parse(stored);
-                if (parsed && parsed.email && parsed.name) {
+                // A login from before the members-only directory has no session — sign in again
+                if (parsed && parsed.email && parsed.name && localStorage.getItem(SESSION_KEY)) {
                     _user = parsed;
                     return true;
                 }
@@ -28,7 +30,7 @@ var NavAuth = (function () {
     }
 
     function _clearStorage() {
-        try { localStorage.removeItem(STORAGE_KEY); localStorage.removeItem(TOKEN_KEY); } catch(e) {}
+        try { localStorage.removeItem(STORAGE_KEY); localStorage.removeItem(TOKEN_KEY); localStorage.removeItem(SESSION_KEY); } catch(e) {}
     }
 
     function _esc(s) {
@@ -98,61 +100,37 @@ var NavAuth = (function () {
         }
     }
 
-    // ── Directory CSV URL for email verification ──────────────────────
-    var DIRECTORY_CSV = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vTbYF4OsWbMY0NfKvUYTyM0soo2ZZlD9OtC3w77RlINBT7BfyRHv7EK4iVTcqdwzPjfH9epRa8rEeWQ/pub?gid=1459106869&single=true&output=csv';
+    // ── Members-only directory (Apps Script, see apps-script/directory-service.gs) ──
+    function _api() {
+        var u = (typeof SITE_CONFIG !== 'undefined' && SITE_CONFIG.directoryApi) || '';
+        return /^https:\/\//.test(u) ? u : '';   // ignore the placeholder until the URL is set
+    }
 
-    var _verifiedCache = null;
-
-    function _verifyEmailInDirectory(email, callback) {
-        if (_verifiedCache !== null) {
-            callback(_verifiedCache.has(email.toLowerCase()));
-            return;
-        }
-
-        fetch(DIRECTORY_CSV)
-            .then(function(res) { return res.text(); })
-            .then(function(text) {
-                // FIXED: Valid newline split
-                var lines = text.trim().split('\n');
-                var headers = _parseCSVLine(lines[0]);
-                var emailCol = -1;
-                
-                for (var i = 0; i < headers.length; i++) {
-                    if (headers[i].toLowerCase().indexOf('email') !== -1) {
-                        emailCol = i;
-                        break;
-                    }
+    // Ask the directory script whether this Google account is a member.
+    // On success it returns a 30-day member session, stored for later calls.
+    function _loginWithScript(credential, callback) {
+        var api = _api();
+        if (!api) { alert('Member login is not set up yet. Please try again later.'); return; }
+        fetch(api + '?action=login&token=' + encodeURIComponent(credential))
+            .then(function (res) { return res.json(); })
+            .then(function (d) {
+                if (d && d.member === true && d.session) {
+                    try { localStorage.setItem(SESSION_KEY, d.session); } catch (e) {}
+                    callback(true);
+                } else if (d && d.member === false) {
+                    callback(false);
+                } else {
+                    throw new Error((d && d.error) || 'bad response');
                 }
-
-                _verifiedCache = new Set();
-                if (emailCol >= 0) {
-                    for (var j = 1; j < lines.length; j++) {
-                        var cols = _parseCSVLine(lines[j]);
-                        var eml = (cols[emailCol] || '').trim().toLowerCase();
-                        if (eml) _verifiedCache.add(eml);
-                    }
-                }
-
-                callback(_verifiedCache.has(email.toLowerCase()));
             })
-            .catch(function() {
-                // Fail closed: if the directory can't be checked, don't log anyone in
-                console.warn('NavAuth: Directory verification failed — login blocked');
+            .catch(function (err) {
+                // Fail closed: if membership can't be checked, don't log anyone in
+                console.warn('NavAuth: membership check failed — login blocked', err);
                 alert('Could not verify your membership right now. Please check your internet connection and try again.');
             });
     }
 
-    function _parseCSVLine(line) {
-        var result = [], cur = '', inQ = false;
-        for (var i = 0; i < line.length; i++) {
-            var ch = line[i];
-            if (ch === '"') { inQ = !inQ; }
-            else if (ch === ',' && !inQ) { result.push(cur); cur = ''; }
-            else { cur += ch; }
-        }
-        result.push(cur);
-        return result;
-    }
+    var _dirPromise = null;
 
     _loadFromStorage();
 
@@ -179,7 +157,7 @@ var NavAuth = (function () {
                 picture: payload.picture
             };
 
-            _verifyEmailInDirectory(pendingUser.email, function(isVerified) {
+            _loginWithScript(response.credential, function(isVerified) {
                 if (!isVerified) {
                     document.dispatchEvent(new CustomEvent('navauth:rejected', {
                         detail: { email: pendingUser.email }
@@ -225,6 +203,27 @@ var NavAuth = (function () {
                 if (!p || !p.exp || p.exp * 1000 < Date.now() + 60000) return null;
                 return t;
             } catch(e) { return null; }
+        },
+
+        // Members-only directory as CSV text. Rejects with Error('login') when
+        // the visitor must sign in (no session, expired, or no longer a member).
+        getDirectoryCSV: function () {
+            if (_dirPromise) return _dirPromise;
+            var api = _api(), session = null;
+            try { session = localStorage.getItem(SESSION_KEY); } catch (e) {}
+            if (!api || !session) return Promise.reject(new Error('login'));
+            _dirPromise = fetch(api + '?action=directory&session=' + encodeURIComponent(session))
+                .then(function (res) { return res.json(); })
+                .then(function (d) {
+                    if (d && typeof d.csv === 'string') return d.csv;
+                    if (d && d.error === 'session') {
+                        _clearStorage(); _user = null; _updateNavbar(null);
+                        throw new Error('login');
+                    }
+                    throw new Error('failed');
+                });
+            _dirPromise.catch(function () { _dirPromise = null; });
+            return _dirPromise;
         },
 
         // Forget the local login without reloading (used before asking to sign in again)

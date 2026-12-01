@@ -246,7 +246,6 @@
 
 <div id="nav-placeholder"></div>
 <script src="js/nav.js"></script>
-<script src="js/auth.js"></script>
 
 <div class="page-header text-center text-white">
     <div class="container">
@@ -350,10 +349,26 @@
 <script src="js/main.js"></script>
 
 <script>
+// ── Members-only directory data (via js/auth.js) ─────────────────────
+function directoryCSV() {
+    return new Promise((resolve, reject) => {
+        const go = () => NavAuth.getDirectoryCSV().then(resolve, reject);
+        if (typeof NavAuth !== 'undefined') go();
+        else document.addEventListener('navauth:ready', go, { once: true });
+    });
+}
+function loginBoxHTML(page) {
+    return `<div class="state-box text-center py-5">
+        <i class="fa fa-lock fa-3x mb-3 d-block" style="color:#dde3ef;"></i>
+        <h5 class="text-muted">Members only</h5>
+        <p class="small text-muted">Log in with the Google account you used in the directory form to view batchmates' details.</p>
+        <a href="login.html?next=${page}" class="btn btn-primary py-2 px-4 mt-2">Member Login</a>
+    </div>`;
+}
 const cfg = (typeof SITE_CONFIG !== 'undefined') ? SITE_CONFIG : {};
 const SOURCES = {
     directory: {
-        url:  (cfg.sheets && cfg.sheets.directory)     || 'https://docs.google.com/spreadsheets/d/e/2PACX-1vTbYF4OsWbMY0NfKvUYTyM0soo2ZZlD9OtC3w77RlINBT7BfyRHv7EK4iVTcqdwzPjfH9epRa8rEeWQ/pub?gid=1459106869&single=true&output=csv',
+        url:  null,   // members-only: loaded through directoryCSV()
         form:  (cfg.forms  && cfg.forms.directory)     || 'https://docs.google.com/forms/d/e/1FAIpQLScYryCeRfNKNB2w4SrFzJbjQvI4JeBfpDGwBDWF4aZvbYWFuA/viewform?usp=header'
     },
     awards: {
@@ -401,6 +416,10 @@ async function applyGoogleUser(user) {
     try {
         await loadAllSheets();
     } catch(e) {
+        if (e && e.message === 'login') {
+            document.getElementById('result-area').innerHTML = loginBoxHTML('profile.html');
+            return;
+        }
         showState('error', 'Could not load data. Please try again.');
         return;
     }
@@ -474,8 +493,9 @@ function convertDriveUrl(url) {
 
 async function fetchSheet(key, fieldMap) {
     if (cache[key]) return cache[key];
-    const res   = await fetch(SOURCES[key].url);
-    const text  = await res.text();
+    const text  = (key === 'directory')
+        ? await directoryCSV()
+        : await (await fetch(SOURCES[key].url)).text();
     const lines = text.trim().split('\n');
     const col   = buildColMap(parseCSVLine(lines[0]), fieldMap);
     const get   = (c, k) => col[k] >= 0 ? esc((c[col[k]] || '').trim()) : '';
@@ -517,6 +537,10 @@ async function doSearch(inputId) {
     try {
         await loadAllSheets();
     } catch(e) {
+        if (e && e.message === 'login') {
+            document.getElementById('result-area').innerHTML = loginBoxHTML('profile.html');
+            return;
+        }
         showState('error', 'Could not load data. Please try again.');
         return;
     }
@@ -771,7 +795,7 @@ function showState(state, msg) {
     } else if (state === 'notfound') {
         area.innerHTML = `<div class="state-box">
             <i class="fa fa-search fa-3x mb-3 d-block" style="color:#dde3ef;"></i>
-            <h5 class="text-muted">No match for "<strong>${msg}</strong>"</h5>
+            <h5 class="text-muted">No match for "<strong>${esc(msg)}</strong>"</h5>
             <p class="small text-muted">Try your last name, or check spelling.</p>
         </div>`;
     } else if (state === 'notmatched') {
@@ -821,7 +845,7 @@ document.addEventListener('navauth:login', function(e) {
 const urlName = new URLSearchParams(window.location.search).get('name');
 if (urlName) {
     document.getElementById('name-input').value = urlName;
-    loadAllSheets().then(() => doSearch('name-input'));
+    doSearch('name-input');   // loads the data itself and shows login / errors
 }
 </script>
 </body>
