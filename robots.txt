@@ -1,6 +1,7 @@
 User-agent: *
 Allow: /
 Disallow: /backup/
+Disallow: /apps-script/
 Disallow: /maintenance.html
 Disallow: /offlinex.html
 Disallow: /profile.html

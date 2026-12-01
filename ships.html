@@ -654,6 +654,16 @@ async function toggleServe(shipId) {
         return;
     }
     if (updatingShip) return;
+
+    // The Ships sheet only accepts changes with a fresh Google sign-in token
+    const token = (typeof NavAuth.getToken === 'function') ? NavAuth.getToken() : null;
+    if (!token) {
+        alert('For security, please sign in again to update your ships.');
+        NavAuth.clearLocal();
+        window.location.href = 'login.html?next=ships.html';
+        return;
+    }
+
     updatingShip = shipId;
     renderShips(); // show spinner state
 
@@ -688,8 +698,9 @@ async function toggleServe(shipId) {
                 body: JSON.stringify({
                     action:  action,
                     shipId:  shipId,
-                    name:    myName,
-                    email:   myEmail
+                    token:   token,
+                    name:    myName,   // ignored by the updated script (it uses the token);
+                    email:   myEmail   // kept so the old script still works until it is redeployed
                 }),
                 mode: 'no-cors'
             });
