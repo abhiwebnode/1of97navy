@@ -114,6 +114,7 @@ var NavAuth = (function () {
         fetch(api + '?action=login&token=' + encodeURIComponent(credential))
             .then(function (res) { return res.json(); })
             .then(function (d) {
+                _forgetGoogleChoice();
                 if (d && d.member === true && d.session) {
                     try { localStorage.setItem(SESSION_KEY, d.session); } catch (e) {}
                     callback(true);
@@ -128,9 +129,24 @@ var NavAuth = (function () {
             })
             .catch(function (err) {
                 // Fail closed: if membership can't be checked, don't log anyone in
+                _forgetGoogleChoice();
+                var code = (err && err.message) || 'network';
+                if (code === 'Failed to fetch' || /JSON/i.test(code)) code = 'network';
                 console.warn('NavAuth: membership check failed — login blocked', err);
-                alert('Could not verify your membership right now. Please check your internet connection and try again.');
+                alert(code === 'token'
+                    ? 'Google sign-in could not be confirmed. Please try again.'
+                    : 'Could not verify your membership right now. Please try again in a minute. (code: ' + code + ')');
             });
+    }
+
+    // Stop Google auto-picking the same account next time, so a different
+    // account can be chosen after a failed or rejected login.
+    function _forgetGoogleChoice() {
+        try {
+            if (typeof google !== 'undefined' && google.accounts && google.accounts.id) {
+                google.accounts.id.disableAutoSelect();
+            }
+        } catch (e) {}
     }
 
     var _dirPromise = null;
