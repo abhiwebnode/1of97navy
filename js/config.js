@@ -29,10 +29,14 @@ var SITE_CONFIG = {
 
     // ── Google Sheet CSV URLs ─────────────────────────────────────────
     sheets: {
-        directory:     'https://docs.google.com/spreadsheets/d/e/2PACX-1vTbYF4OsWbMY0NfKvUYTyM0soo2ZZlD9OtC3w77RlINBT7BfyRHv7EK4iVTcqdwzPjfH9epRa8rEeWQ/pub?gid=1459106869&single=true&output=csv',
         serviceAwards: 'https://docs.google.com/spreadsheets/d/e/2PACX-1vRAZI1kffoAX_5NPl0rP54dR8vdqE1ogV7aUu25s50bM16uhGs82GhAgb7AkA5p-_zLsLcOWyUrvNwj/pub?gid=1685212684&single=true&output=csv',
         postService:   'https://docs.google.com/spreadsheets/d/e/2PACX-1vTfxGmTaCb8YXuwYYHgJrD_dYj8OIrF_AzUS7npAxAiNCzsvk8Sebpiaj8iAv53VxazvBmytsBjvN4E/pub?gid=1257503201&single=true&output=csv'
     },
+
+    // ── Members-only directory (Apps Script Web App URL) ──────────────
+    // The directory is no longer published as CSV; logged-in members get it
+    // from this script. See apps-script/directory-service.gs
+    directoryApi: 'https://script.google.com/macros/s/AKfycbwL1eIlkRTvsfbkXd_5zImzFPEe76C4yC8FA8kUrtjyBd1OX2wL-nUB0LtyhK4eaRrM/exec',
 
     // ── Google Form Links ─────────────────────────────────────────────
     forms: {

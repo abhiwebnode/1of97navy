@@ -1,4 +1,4 @@
-const CACHE_NAME = 'navy-1-97-static-v5';
+const CACHE_NAME = 'navy-1-97-static-v6';
 const OFFLINE_URL = '/offlinex.html';
 
 // Core static assets and HTML pages to precache on install
@@ -53,6 +53,13 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
+  // Only this site's own files. Requests to Google (directory/ships scripts,
+  // sign-in, sheets), CDNs etc. go straight to the network and are never
+  // cached here — so member data is never stored or served stale.
+  if (new URL(request.url).origin !== self.location.origin) {
+    return;
+  }
+
   // HTML Pages: Network-first, fall back to cache, then offline.html
   if (request.mode === 'navigate') {
     event.respondWith(
@@ -78,7 +85,7 @@ self.addEventListener('fetch', (event) => {
   // (cache: 'no-cache' re-checks with the server instead of the browser cache).
   // Falls back to the cached copy when offline.
   const url = new URL(request.url);
-  if (url.origin === self.location.origin && /\.(js|css)$/.test(url.pathname)) {
+  if (/\.(js|css)$/.test(url.pathname)) {
     event.respondWith(
       fetch(request, { cache: 'no-cache' })
         .then((response) => {
