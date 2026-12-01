@@ -655,8 +655,14 @@ async function toggleServe(shipId) {
     }
     if (updatingShip) return;
 
+    // An old cached copy of auth.js has no getToken — ask for a refresh instead of a sign-in loop
+    if (typeof NavAuth.getToken !== 'function') {
+        alert('The website was just updated. Please close this tab and open the page again (or press Ctrl+F5), then try again.');
+        return;
+    }
+
     // The Ships sheet only accepts changes with a fresh Google sign-in token
-    const token = (typeof NavAuth.getToken === 'function') ? NavAuth.getToken() : null;
+    const token = NavAuth.getToken();
     if (!token) {
         alert('For security, please sign in again to update your ships.');
         NavAuth.clearLocal();

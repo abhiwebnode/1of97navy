@@ -1,4 +1,4 @@
-const CACHE_NAME = 'navy-1-97-static-v4';
+const CACHE_NAME = 'navy-1-97-static-v5';
 const OFFLINE_URL = '/offlinex.html';
 
 // Core static assets and HTML pages to precache on install
@@ -74,7 +74,26 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Static Assets (CSS, JS, Images, Fonts): Stale-While-Revalidate
+  // Site code (JS, CSS): Network-first so a site update is used straight away
+  // (cache: 'no-cache' re-checks with the server instead of the browser cache).
+  // Falls back to the cached copy when offline.
+  const url = new URL(request.url);
+  if (url.origin === self.location.origin && /\.(js|css)$/.test(url.pathname)) {
+    event.respondWith(
+      fetch(request, { cache: 'no-cache' })
+        .then((response) => {
+          if (response && response.status === 200) {
+            const responseClone = response.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(request, responseClone));
+          }
+          return response;
+        })
+        .catch(() => caches.match(request))
+    );
+    return;
+  }
+
+  // Other static assets (images, fonts): Stale-While-Revalidate
   event.respondWith(
     caches.match(request).then((cachedResponse) => {
       const fetchPromise = fetch(request)
