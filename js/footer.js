@@ -51,6 +51,7 @@
                 <a class="btn btn-link text-white-50 p-0 d-block mb-2" href="/ships.html">Ships &amp; Units</a>\
                 <a class="btn btn-link text-white-50 p-0 d-block mb-2" href="/directory.html">Member Directory</a>\
                 <a class="btn btn-link text-white-50 p-0 d-block mb-2" href="/memorial.html">Memorial Wall</a>\
+                <a class="btn btn-link text-white-50 p-0 d-block mb-2" href="/important-info.html">Important Information</a>\
             </div>\
 \
             <div class="col-lg-2 col-md-6">\
