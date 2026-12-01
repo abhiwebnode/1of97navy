@@ -36,7 +36,7 @@ var SITE_CONFIG = {
     // ── Members-only directory (Apps Script Web App URL) ──────────────
     // The directory is no longer published as CSV; logged-in members get it
     // from this script. See apps-script/directory-service.gs
-    directoryApi: 'PASTE_DIRECTORY_WEB_APP_URL_HERE',
+    directoryApi: 'https://script.google.com/macros/s/AKfycbwL1eIlkRTvsfbkXd_5zImzFPEe76C4yC8FA8kUrtjyBd1OX2wL-nUB0LtyhK4eaRrM/exec',
 
     // ── Google Form Links ─────────────────────────────────────────────
     forms: {
