@@ -711,8 +711,37 @@ async function toggleServe(shipId) {
                 mode: 'no-cors'
             });
         } catch(e) {
-            console.warn('Sheet sync failed — data saved locally:', e);
+            console.warn('Sheet sync failed:', e);
         }
+        // The script's reply can't be read (no-cors), so re-read the sheet
+        // to confirm the change really saved, and show the real data.
+        await confirmSaved(shipId, action, myName);
+    }
+}
+
+async function confirmSaved(shipId, action, myName) {
+    let fresh;
+    try {
+        const res = await fetch(APPS_SCRIPT_URL + '?action=getAll&t=' + Date.now());
+        fresh = await res.json();
+    } catch(e) {
+        console.warn('Could not re-check the sheet:', e);
+        return; // can't tell — keep what is shown
+    }
+    if (typeof fresh !== 'object' || fresh === null || fresh.error) return;
+
+    const names = Array.isArray(fresh[shipId]) ? fresh[shipId] : [];
+    const isIn  = names.some(n => typeof n === 'string' &&
+        n.toLowerCase() === (myName || '').toLowerCase());
+    const saved = (action === 'add') ? isIn : !isIn;
+
+    shipData = fresh;   // show what the sheet really holds
+    saveToCache();
+    renderShips();
+
+    if (!saved) {
+        alert("Sorry, your change couldn't be saved. Please try again in a minute. " +
+              "If it keeps happening, contact contact@1of97navy.in.");
     }
 }
 
