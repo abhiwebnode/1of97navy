@@ -1,0 +1,1031 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Important Information · Indian Navy Veterans</title>
+    <meta name="description" content="Useful resources for Indian Navy veterans — pension helplines, ECHS information, CSD canteen details, INBA services, and welfare updates.">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="1/97 Batch — Indian Navy Veterans">
+    <meta property="og:title" content="Important Information · Indian Navy Veterans">
+    <meta property="og:image" content="https://www.1of97navy.in/img/og-image.jpg">
+    <meta property="og:locale" content="en_IN">
+
+    <link href="css/all.css" rel="stylesheet">
+    <script src="js/header.js?v=20261201b"></script>
+
+    <style>
+        /* ═══════════════════════════════
+           HERO
+        ═══════════════════════════════ */
+        .info-hero {
+            background: linear-gradient(135deg, var(--dark, #0B1E3D) 0%, var(--primary, #1B3A6B) 100%);
+            padding: 5rem 0 2.5rem;
+            color: #fff;
+            position: relative;
+            overflow: hidden;
+        }
+        @media (min-width: 992px) {
+            .info-hero { padding-top: 8.5rem; }
+        }
+        .info-hero::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+            pointer-events: none;
+        }
+        .hero-badge {
+            display: inline-block;
+            background: rgba(255,255,255,.15);
+            border: 1px solid rgba(255,255,255,.3);
+            color: #fff;
+            font-size: .68rem;
+            font-weight: 700;
+            letter-spacing: .12em;
+            text-transform: uppercase;
+            padding: .22rem .75rem;
+            border-radius: 20px;
+            margin-bottom: .75rem;
+        }
+        .hero-updated {
+            display: inline-flex;
+            align-items: center;
+            gap: .4rem;
+            font-size: .75rem;
+            color: rgba(255,255,255,.55);
+            margin-top: .5rem;
+        }
+        .hero-updated i { color: var(--gold, #C9A84C); font-size: .7rem; }
+
+        /* ═══════════════════════════════
+           CATEGORY NAV (sticky sidebar)
+        ═══════════════════════════════ */
+        .info-layout {
+            display: grid;
+            gap: 2rem;
+            align-items: start;
+            padding: 2.5rem 0 5rem;
+        }
+        @media (min-width: 992px) {
+            .info-layout { grid-template-columns: 230px 1fr; }
+        }
+
+        .cat-nav {
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 2px 10px rgba(0,0,0,.07);
+            overflow: hidden;
+            position: sticky;
+            top: 90px;
+        }
+        .cat-nav-header {
+            background: var(--dark, #0B1E3D);
+            color: #fff;
+            font-size: .7rem;
+            font-weight: 700;
+            letter-spacing: .1em;
+            text-transform: uppercase;
+            padding: .75rem 1.1rem;
+        }
+        .cat-nav a {
+            display: flex;
+            align-items: center;
+            gap: .65rem;
+            padding: .75rem 1.1rem;
+            font-size: .82rem;
+            font-weight: 600;
+            color: #555;
+            text-decoration: none;
+            border-left: 3px solid transparent;
+            transition: all .2s;
+            border-bottom: 1px solid #f5f5f5;
+        }
+        .cat-nav a:last-child { border-bottom: none; }
+        .cat-nav a i { width: 16px; text-align: center; color: #bbb; font-size: .8rem; transition: color .2s; }
+        .cat-nav a:hover,
+        .cat-nav a.active {
+            color: var(--primary, #1B3A6B);
+            background: rgba(27,58,107,.04);
+            border-left-color: var(--gold, #C9A84C);
+        }
+        .cat-nav a:hover i,
+        .cat-nav a.active i { color: var(--gold, #C9A84C); }
+
+        /* mobile accordion nav */
+        .cat-nav-mobile {
+            display: flex;
+            overflow-x: auto;
+            gap: .5rem;
+            padding: 1rem 0 .5rem;
+            scrollbar-width: none;
+            -webkit-overflow-scrolling: touch;
+        }
+        .cat-nav-mobile::-webkit-scrollbar { display: none; }
+        .cat-nav-mobile a {
+            flex-shrink: 0;
+            font-size: .75rem;
+            font-weight: 600;
+            padding: .35rem .9rem;
+            border-radius: 20px;
+            border: 1.5px solid #ddd;
+            background: #fff;
+            color: #555;
+            text-decoration: none;
+            white-space: nowrap;
+            transition: all .2s;
+        }
+        .cat-nav-mobile a.active,
+        .cat-nav-mobile a:hover {
+            background: var(--primary, #1B3A6B);
+            border-color: var(--primary, #1B3A6B);
+            color: #fff;
+        }
+
+        /* ═══════════════════════════════
+           SECTION CARDS
+        ═══════════════════════════════ */
+        .info-section {
+            margin-bottom: 2.5rem;
+            scroll-margin-top: 100px;
+        }
+        .section-label {
+            font-size: .68rem;
+            letter-spacing: .14em;
+            text-transform: uppercase;
+            font-weight: 700;
+            color: var(--gold, #C9A84C);
+            margin-bottom: .2rem;
+        }
+        .section-heading {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--dark, #0B1E3D);
+            margin-bottom: 1.1rem;
+            padding-bottom: .5rem;
+            border-bottom: 2px solid #e8e8e8;
+            display: flex;
+            align-items: center;
+            gap: .6rem;
+        }
+        .section-heading i {
+            width: 34px; height: 34px;
+            border-radius: 8px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: .9rem;
+            flex-shrink: 0;
+        }
+
+        /* icon colour variants */
+        .icon-blue  { background: rgba(27,58,107,.1);  color: var(--primary, #1B3A6B); }
+        .icon-gold  { background: rgba(201,168,76,.15); color: #b08a2a; }
+        .icon-green { background: rgba(39,120,53,.1);  color: #277835; }
+        .icon-red   { background: rgba(180,30,30,.1);  color: #b41e1e; }
+        .icon-teal  { background: rgba(0,128,128,.1);  color: #007070; }
+        .icon-purple{ background: rgba(100,50,150,.1); color: #643296; }
+
+        /* info card */
+        .info-card {
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,.06);
+            overflow: hidden;
+            margin-bottom: .85rem;
+        }
+        .info-card-header {
+            padding: .85rem 1.1rem;
+            font-size: .86rem;
+            font-weight: 700;
+            color: var(--dark, #0B1E3D);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            cursor: pointer;
+            user-select: none;
+            border-bottom: 1px solid #f0f0f0;
+            gap: .5rem;
+        }
+        .info-card-header .card-title { display: flex; align-items: center; gap: .6rem; }
+        .info-card-header i.toggle { color: #bbb; font-size: .75rem; transition: transform .25s; flex-shrink: 0; }
+        .info-card.open .toggle { transform: rotate(180deg); }
+        .info-card-body {
+            display: none;
+            padding: 1rem 1.1rem;
+        }
+        .info-card.open .info-card-body { display: block; }
+
+        /* phone list */
+        .phone-list { list-style: none; padding: 0; margin: 0; }
+        .phone-list li {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: .55rem 0;
+            border-bottom: 1px solid #f5f5f5;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+        .phone-list li:last-child { border-bottom: none; }
+        .phone-list .ph-label { font-size: .83rem; color: #444; }
+        .phone-list .ph-label small { display: block; font-size: .72rem; color: #999; margin-top: .1rem; }
+        .phone-list .ph-num {
+            font-size: .85rem;
+            font-weight: 700;
+            color: var(--primary, #1B3A6B);
+            white-space: nowrap;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: .35rem;
+        }
+        .phone-list .ph-num:hover { text-decoration: underline; }
+        .phone-list .ph-num i { font-size: .7rem; color: #aaa; }
+
+        /* info rows (key-value) */
+        .info-rows { list-style: none; padding: 0; margin: 0; }
+        .info-rows li {
+            display: flex;
+            align-items: flex-start;
+            gap: .75rem;
+            padding: .6rem 0;
+            border-bottom: 1px solid #f5f5f5;
+            font-size: .84rem;
+        }
+        .info-rows li:last-child { border-bottom: none; }
+        .info-rows .ir-icon { color: var(--gold, #C9A84C); width: 16px; margin-top: 2px; flex-shrink: 0; }
+        .info-rows strong { display: block; color: var(--dark); font-weight: 600; font-size: .83rem; }
+        .info-rows span, .info-rows a { color: #666; font-size: .8rem; }
+        .info-rows a { color: var(--primary, #1B3A6B); text-decoration: none; }
+        .info-rows a:hover { text-decoration: underline; }
+
+        /* update pill */
+        .update-pill {
+            display: inline-block;
+            font-size: .65rem;
+            font-weight: 700;
+            padding: .15rem .5rem;
+            border-radius: 4px;
+            letter-spacing: .04em;
+            text-transform: uppercase;
+            vertical-align: middle;
+            margin-left: .4rem;
+        }
+        .pill-new  { background: #e8f5e9; color: #2e7d32; }
+        .pill-imp  { background: #fff3e0; color: #8a4500; }
+        .pill-info { background: #e3f0ff; color: #0d3b70; }
+
+        /* notice box */
+        .notice-box {
+            border-radius: 10px;
+            padding: .85rem 1rem;
+            font-size: .82rem;
+            line-height: 1.6;
+            display: flex;
+            gap: .75rem;
+            margin-bottom: .75rem;
+        }
+        .notice-box i { margin-top: 2px; flex-shrink: 0; font-size: .9rem; }
+        .notice-blue   { background: #eaf1fb; color: #1B3A6B; }
+        .notice-amber  { background: #fff8e1; color: #6d4c00; }
+        .notice-green  { background: #e8f5e9; color: #1b5e20; }
+        .notice-box p  { margin: 0; }
+        .notice-box a  { color: inherit; font-weight: 600; }
+
+        /* contribute CTA */
+        .contribute-box {
+            background: linear-gradient(135deg, var(--dark, #0B1E3D), var(--primary, #1B3A6B));
+            border-radius: 14px;
+            padding: 1.75rem 1.5rem;
+            color: #fff;
+            text-align: center;
+        }
+        .contribute-box h5 { font-size: 1rem; font-weight: 700; margin-bottom: .5rem; }
+        .contribute-box p  { font-size: .83rem; color: rgba(255,255,255,.7); margin-bottom: 1rem; }
+        .contribute-box .btn-contribute {
+            display: inline-flex;
+            align-items: center;
+            gap: .4rem;
+            background: var(--gold, #C9A84C);
+            color: #1a1a2e;
+            font-size: .8rem;
+            font-weight: 700;
+            padding: .55rem 1.4rem;
+            border-radius: 8px;
+            text-decoration: none;
+            transition: opacity .2s;
+        }
+        .contribute-box .btn-contribute:hover { opacity: .88; }
+    </style>
+</head>
+
+<body data-page="info">
+
+<div id="spinner" class="show bg-white position-fixed translate-middle w-100 vh-100 top-50 start-50 d-flex align-items-center justify-content-center">
+    <div class="spinner-grow text-primary" role="status"></div>
+</div>
+
+<div id="nav-placeholder"></div>
+<script src="js/nav.js?v=20261201b"></script>
+
+<!-- ═══════════════════════════════════════════
+     HERO
+════════════════════════════════════════════ -->
+<div class="info-hero">
+    <div class="container position-relative" style="z-index:1;">
+        <h1 class="display-5 fw-bold mb-1">Important Information</h1>
+        <p class="mb-0" style="color:rgba(255,255,255,.72); font-size:.95rem; max-width:560px;">
+            Useful resources for serving and retired Navy personnel — helplines, pension updates,
+            ECHS, CSD, welfare services and more.
+        </p>
+        <div class="hero-updated mt-2">
+            <i class="fa fa-clock"></i> Last updated: December 2026
+        </div>
+    </div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     MOBILE CATEGORY NAV
+════════════════════════════════════════════ -->
+<div class="container d-lg-none">
+    <div class="cat-nav-mobile">
+        <a href="#helplines" class="active">Helplines</a>
+        <a href="#pension">Pension</a>
+        <a href="#echs">ECHS</a>
+        <a href="#csd">CSD Canteen</a>
+        <a href="#inba">INBA</a>
+        <a href="#welfare">Welfare</a>
+        <a href="#circulars">Circulars</a>
+    </div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     MAIN CONTENT
+════════════════════════════════════════════ -->
+<div class="container">
+    <div class="info-layout">
+
+        <!-- ─── SIDEBAR NAV (desktop only) ─── -->
+        <aside class="cat-nav d-none d-lg-block">
+            <div class="cat-nav-header">Categories</div>
+            <a href="#helplines" class="active"><i class="fa fa-phone-alt"></i> Helplines & Numbers</a>
+            <a href="#pension"><i class="fa fa-landmark"></i> Pension & Pay</a>
+            <a href="#echs"><i class="fa fa-hospital"></i> ECHS</a>
+            <a href="#csd"><i class="fa fa-shopping-cart"></i> CSD Canteen</a>
+            <a href="#inba"><i class="fa fa-anchor"></i> INBA</a>
+            <a href="#welfare"><i class="fa fa-hands-helping"></i> Welfare Services</a>
+            <a href="#circulars"><i class="fa fa-file-alt"></i> Circulars & Updates</a>
+        </aside>
+
+        <!-- ─── CONTENT ─── -->
+        <main>
+
+            <!-- ── HELPLINES ── -->
+            <section class="info-section" id="helplines">
+                <p class="section-label">Emergency & Welfare</p>
+                <h2 class="section-heading">
+                    <span class="icon-blue"><i class="fa fa-phone-alt"></i></span>
+                    Helplines &amp; Important Numbers
+                </h2>
+
+                <div class="info-card open">
+                    <div class="info-card-header" onclick="toggleCard(this)">
+                        <span class="card-title"><i class="fa fa-ship" style="color:var(--primary);"></i> Navy Welfare &amp; Administration</span>
+                        <i class="fa fa-chevron-up toggle"></i>
+                    </div>
+                    <div class="info-card-body">
+                        <ul class="phone-list">
+                            <li>
+                                <span class="ph-label">Directorate of Ex-Servicemen Affairs (DESA)<small>IHQ MoD (Navy), Chanakya Bhavan, New Delhi</small></span>
+                                <a href="tel:01124121068" class="ph-num"><i class="fa fa-phone"></i> 011-2412-1068</a>
+                            </li>
+                            <li>
+                                <span class="ph-label">DESA — second line<small>Chanakya Bhavan, New Delhi</small></span>
+                                <a href="tel:01126880943" class="ph-num"><i class="fa fa-phone"></i> 011-2688-0943</a>
+                            </li>
+                            <li>
+                                <span class="ph-label">Naval Pension Office (NAVPEN) — Toll Free<small>Mankhurd, Mumbai · Navy pension queries</small></span>
+                                <a href="tel:1800220560" class="ph-num"><i class="fa fa-phone"></i> 1800-220-560</a>
+                            </li>
+                            <li>
+                                <span class="ph-label">Naval Pension Office (NAVPEN)<small>Sion Trombay Road, Mankhurd, Mumbai</small></span>
+                                <a href="tel:02225075600" class="ph-num"><i class="fa fa-phone"></i> 022-2507-5600</a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="info-card open">
+                    <div class="info-card-header" onclick="toggleCard(this)">
+                        <span class="card-title"><i class="fa fa-rupee-sign" style="color:#277835;"></i> Pension &amp; PCDA Numbers</span>
+                        <i class="fa fa-chevron-up toggle"></i>
+                    </div>
+                    <div class="info-card-body">
+                        <ul class="phone-list">
+                            <li>
+                                <span class="ph-label">PCDA (P) Prayagraj / SPARSH — Toll Free<small>Pension &amp; SPARSH queries · 0930–1800 hrs</small></span>
+                                <a href="tel:18001805325" class="ph-num"><i class="fa fa-phone"></i> 1800-180-5325</a>
+                            </li>
+                            <li>
+                                <span class="ph-label">PCDA (P) Office<small>Draupadi Ghat, Prayagraj · also 0532-2421879 / 2421880</small></span>
+                                <a href="tel:05322421877" class="ph-num"><i class="fa fa-phone"></i> 0532-242-1877</a>
+                            </li>
+                            <li>
+                                <span class="ph-label">SPARSH Helpdesk Email<small>Pension portal support</small></span>
+                                <a href="mailto:chelpdesk-sparsh@defencepension.gov.in" class="ph-num" style="word-break:break-all;"><i class="fa fa-envelope"></i> chelpdesk-sparsh@defencepension.gov.in</a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="info-card">
+                    <div class="info-card-header" onclick="toggleCard(this)">
+                        <span class="card-title"><i class="fa fa-heart" style="color:#b41e1e;"></i> Medical &amp; ECHS Helplines</span>
+                        <i class="fa fa-chevron-down toggle"></i>
+                    </div>
+                    <div class="info-card-body">
+                        <ul class="phone-list">
+                            <li>
+                                <span class="ph-label">ECHS Toll Free Helpline<small>Central Organisation ECHS · queries &amp; grievances</small></span>
+                                <a href="tel:1800114115" class="ph-num"><i class="fa fa-phone"></i> 1800-114-115</a>
+                            </li>
+                            <li>
+                                <span class="ph-label">ECHS Regional Centres<small>Card issue, renewal &amp; local help</small></span>
+                                <a href="https://www.echs.gov.in/regional" target="_blank" rel="noopener" class="ph-num"><i class="fa fa-external-link-alt"></i> echs.gov.in/regional</a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="notice-box notice-blue mt-2">
+                    <i class="fa fa-info-circle"></i>
+                    <p>Numbers checked against official and published sources in December 2026. Helplines do change — if a number doesn't work, tell the batch coordinator so we can update it.</p>
+                </div>
+            </section>
+
+            <!-- ── PENSION ── -->
+            <section class="info-section" id="pension">
+                <p class="section-label">Entitlements &amp; Updates</p>
+                <h2 class="section-heading">
+                    <span class="icon-gold"><i class="fa fa-landmark"></i></span>
+                    Pension &amp; Pay
+                </h2>
+
+                <div class="notice-box notice-amber">
+                    <i class="fa fa-exclamation-triangle"></i>
+                    <p><strong>SPARSH Migration:</strong> All defence pensioners are being migrated to the SPARSH portal. Ensure your pension is being processed through SPARSH — visit <a href="https://sparsh.defencepension.gov.in" target="_blank" rel="noopener">sparsh.defencepension.gov.in</a> to check status.</p>
+                </div>
+
+                <div class="info-card open">
+                    <div class="info-card-header" onclick="toggleCard(this)">
+                        <span class="card-title"><i class="fa fa-list-ul" style="color:var(--primary);"></i> Key Resources</span>
+                        <i class="fa fa-chevron-up toggle"></i>
+                    </div>
+                    <div class="info-card-body">
+                        <ul class="info-rows">
+                            <li>
+                                <i class="fa fa-external-link-alt ir-icon"></i>
+                                <div>
+                                    <strong>SPARSH Portal</strong>
+                                    <a href="https://sparsh.defencepension.gov.in" target="_blank" rel="noopener">sparsh.defencepension.gov.in</a>
+                                </div>
+                            </li>
+                            <li>
+                                <i class="fa fa-external-link-alt ir-icon"></i>
+                                <div>
+                                    <strong>PCDA (P) — Pension Grievance Portal</strong>
+                                    <a href="https://pcdapension.nic.in" target="_blank" rel="noopener">pcdapension.nic.in</a>
+                                </div>
+                            </li>
+                            <li>
+                                <i class="fa fa-external-link-alt ir-icon"></i>
+                                <div>
+                                    <strong>Defence Pension Adalat (Grievance)</strong>
+                                    <a href="https://desw.gov.in" target="_blank" rel="noopener">desw.gov.in</a>
+                                </div>
+                            </li>
+                            <li>
+                                <i class="fa fa-file-pdf ir-icon"></i>
+                                <div>
+                                    <strong>7th CPC Pension Revision — Concordance Tables</strong>
+                                    <span>Available on PCDA portal under Circulars &amp; Orders</span>
+                                </div>
+                            </li>
+                            <li>
+                                <i class="fa fa-calendar-check ir-icon"></i>
+                                <div>
+                                    <strong>Life Certificate (Jeevan Pramaan)</strong>
+                                    <span>Annual identification is usually due in November (pensioners aged 80+ can submit from October). Check your exact due date in SPARSH → Services → Identification. Submit online through SPARSH (Aadhaar-based <a href="https://jeevanpramaan.gov.in" target="_blank" rel="noopener">Jeevan Pramaan</a>), or at your bank, post office or a CSC.</span>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="info-card">
+                    <div class="info-card-header" onclick="toggleCard(this)">
+                        <span class="card-title"><i class="fa fa-bell" style="color:#b08a2a;"></i> Recent Policy Updates <span class="update-pill pill-new">New</span></span>
+                        <i class="fa fa-chevron-down toggle"></i>
+                    </div>
+                    <div class="info-card-body">
+                        <ul class="info-rows">
+                            <li>
+                                <i class="fa fa-circle ir-icon" style="font-size:.5rem;margin-top:6px;"></i>
+                                <div>
+                                    <strong>Disability Pension Revision</strong>
+                                    <span>MoD letter on enhanced disability element — refer latest PCDA circular for rates effective Jan 2024.</span>
+                                </div>
+                            </li>
+                            <li>
+                                <i class="fa fa-circle ir-icon" style="font-size:.5rem;margin-top:6px;"></i>
+                                <div>
+                                    <strong>DR Installment</strong>
+                                    <span>Dearness Relief revised periodically — check PCDA portal for the current applicable rate.</span>
+                                </div>
+                            </li>
+                            <li>
+                                <i class="fa fa-circle ir-icon" style="font-size:.5rem;margin-top:6px;"></i>
+                                <div>
+                                    <strong>Family Pension Enhancement</strong>
+                                    <span>Enhanced rate (50% of last pay) — death in service: for 10 years from the day after death. Death after retirement/discharge: for 7 years from the date of death or until the date the pensioner would have turned 67, whichever is earlier. Since 1 Oct 2019 no minimum service is needed.</span>
+                                </div>
+                            </li>
+                        </ul>
+                        <div class="notice-box notice-blue mt-3">
+                            <i class="fa fa-info-circle"></i>
+                            <p>Have a policy update to share? Send it to the batch coordinator for inclusion here.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ── ECHS ── -->
+            <section class="info-section" id="echs">
+                <p class="section-label">Medical Entitlements</p>
+                <h2 class="section-heading">
+                    <span class="icon-red"><i class="fa fa-hospital"></i></span>
+                    ECHS — Ex-Servicemen Contributory Health Scheme
+                </h2>
+
+                <div class="info-card open">
+                    <div class="info-card-header" onclick="toggleCard(this)">
+                        <span class="card-title"><i class="fa fa-id-card" style="color:#b41e1e;"></i> ECHS Smart Card &amp; Eligibility</span>
+                        <i class="fa fa-chevron-up toggle"></i>
+                    </div>
+                    <div class="info-card-body">
+                        <ul class="info-rows">
+                            <li>
+                                <i class="fa fa-check-circle ir-icon" style="color:#277835;"></i>
+                                <div>
+                                    <strong>Who is eligible</strong>
+                                    <span>Pensioner ex-servicemen and their dependants: spouse, dependent parents, sons until 25 or until earning/married (unmarried sons with 40%+ permanent disability beyond 25), and daughters until married or earning. Confirm details at your polyclinic.</span>
+                                </div>
+                            </li>
+                            <li>
+                                <i class="fa fa-map-marker-alt ir-icon"></i>
+                                <div>
+                                    <strong>Nearest Polyclinic</strong>
+                                    <span>Locate your nearest ECHS Polyclinic at <a href="https://echs.gov.in" target="_blank" rel="noopener">echs.gov.in</a> under "Station Wise Polyclinics".</span>
+                                </div>
+                            </li>
+                            <li>
+                                <i class="fa fa-sync-alt ir-icon"></i>
+                                <div>
+                                    <strong>Card Renewal / Replacement</strong>
+                                    <span>Apply through your ECHS Regional Centre / Station HQ — list at <a href="https://www.echs.gov.in/regional" target="_blank" rel="noopener">echs.gov.in/regional</a>. Forms at echs.gov.in.</span>
+                                </div>
+                            </li>
+                            <li>
+                                <i class="fa fa-user-plus ir-icon"></i>
+                                <div>
+                                    <strong>Addition of Dependants</strong>
+                                    <span>Submit requisite documents (birth certificate, relationship proof) at Station HQ for update to ECHS card.</span>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="info-card">
+                    <div class="info-card-header" onclick="toggleCard(this)">
+                        <span class="card-title"><i class="fa fa-procedures" style="color:#b41e1e;"></i> Empanelled Hospitals &amp; Referral Process</span>
+                        <i class="fa fa-chevron-down toggle"></i>
+                    </div>
+                    <div class="info-card-body">
+                        <ul class="info-rows">
+                            <li>
+                                <i class="fa fa-external-link-alt ir-icon"></i>
+                                <div>
+                                    <strong>Empanelled Hospital List</strong>
+                                    <a href="https://echs.gov.in" target="_blank" rel="noopener">echs.gov.in → Empanelled Hospitals</a>
+                                </div>
+                            </li>
+                            <li>
+                                <i class="fa fa-route ir-icon"></i>
+                                <div>
+                                    <strong>Referral Procedure</strong>
+                                    <span>For specialist/hospital treatment, obtain a referral letter from the ECHS Polyclinic. Emergency treatment can be availed directly at empanelled hospitals.</span>
+                                </div>
+                            </li>
+                            <li>
+                                <i class="fa fa-file-invoice ir-icon"></i>
+                                <div>
+                                    <strong>Reimbursement Claims</strong>
+                                    <span>Submit claims through your parent polyclinic as soon as possible after treatment — ask the polyclinic for the current time limit. Forms at the polyclinic or echs.gov.in.</span>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="notice-box notice-green mt-1">
+                    <i class="fa fa-globe"></i>
+                    <p>Official ECHS website: <a href="https://echs.gov.in" target="_blank" rel="noopener"><strong>echs.gov.in</strong></a> — polyclinic locator, hospital list, forms and circulars.</p>
+                </div>
+            </section>
+
+            <!-- ── CSD ── -->
+            <section class="info-section" id="csd">
+                <p class="section-label">Canteen Facilities</p>
+                <h2 class="section-heading">
+                    <span class="icon-green"><i class="fa fa-shopping-cart"></i></span>
+                    CSD Canteen
+                </h2>
+
+                <div class="info-card open">
+                    <div class="info-card-header" onclick="toggleCard(this)">
+                        <span class="card-title"><i class="fa fa-clock" style="color:#277835;"></i> Canteen Timings &amp; General Info</span>
+                        <i class="fa fa-chevron-up toggle"></i>
+                    </div>
+                    <div class="info-card-body">
+                        <div class="notice-box notice-amber mb-3">
+                            <i class="fa fa-exclamation-triangle"></i>
+                            <p>Canteen timings are set locally — always check with your own Unit Run Canteen before visiting.</p>
+                        </div>
+                        <ul class="info-rows">
+                            <li>
+                                <i class="fa fa-store ir-icon"></i>
+                                <div>
+                                    <strong>AFD (Against Firm Demand) Items</strong>
+                                    <span>Costly items — cars, two-wheelers, TVs, fridges etc. — are not sold over the counter; order them online at <a href="https://afd.csdindia.gov.in" target="_blank" rel="noopener">afd.csdindia.gov.in</a> with your Canteen Smart Card.</span>
+                                </div>
+                            </li>
+                            <li>
+                                <i class="fa fa-store ir-icon"></i>
+                                <div>
+                                    <strong>URC (Unit Run Canteens)</strong>
+                                    <span>Run by individual units; timings and closed days vary — check locally.</span>
+                                </div>
+                            </li>
+                            <li>
+                                <i class="fa fa-car ir-icon"></i>
+                                <div>
+                                    <strong>Vehicle Indent (Car / Two-Wheeler)</strong>
+                                    <span>Quota varies by rank. Apply through nearest CSD Depot with relevant documents.</span>
+                                </div>
+                            </li>
+                            <li>
+                                <i class="fa fa-mobile-alt ir-icon"></i>
+                                <div>
+                                    <strong>CSD Online Portal</strong>
+                                    <a href="https://csdindia.gov.in" target="_blank" rel="noopener">csdindia.gov.in</a>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="info-card">
+                    <div class="info-card-header" onclick="toggleCard(this)">
+                        <span class="card-title"><i class="fa fa-user-check" style="color:#277835;"></i> Eligibility &amp; Documents Required</span>
+                        <i class="fa fa-chevron-down toggle"></i>
+                    </div>
+                    <div class="info-card-body">
+                        <ul class="info-rows">
+                            <li>
+                                <i class="fa fa-check-circle ir-icon" style="color:#277835;"></i>
+                                <div>
+                                    <strong>Who can use CSD</strong>
+                                    <span>All ex-servicemen with valid ESM identity card and their authorised family members.</span>
+                                </div>
+                            </li>
+                            <li>
+                                <i class="fa fa-id-badge ir-icon"></i>
+                                <div>
+                                    <strong>Documents to carry</strong>
+                                    <span>Original ESM Identity Card (Canteen Smart Card / CSD Card) + valid photo ID.</span>
+                                </div>
+                            </li>
+                            <li>
+                                <i class="fa fa-sync-alt ir-icon"></i>
+                                <div>
+                                    <strong>Smart Card Renewal</strong>
+                                    <span>Ask at the Unit Run Canteen where your card is registered for the current procedure. Carry discharge book, PPO and photographs.</span>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ── INBA ── -->
+            <section class="info-section" id="inba">
+                <p class="section-label">Veterans' Association</p>
+                <h2 class="section-heading">
+                    <span class="icon-blue"><i class="fa fa-anchor"></i></span>
+                    INBA — Indian Naval Benevolent Association
+                </h2>
+
+                <div class="info-card open">
+                    <div class="info-card-header" onclick="toggleCard(this)">
+                        <span class="card-title"><i class="fa fa-hands-helping" style="color:var(--primary);"></i> Services &amp; Benefits</span>
+                        <i class="fa fa-chevron-up toggle"></i>
+                    </div>
+                    <div class="info-card-body">
+                        <ul class="info-rows">
+                            <li>
+                                <i class="fa fa-graduation-cap ir-icon"></i>
+                                <div>
+                                    <strong>Educational Scholarships</strong>
+                                    <span>Scholarships for children of Navy veterans — merit and need-based. Apply through INBA before the annual deadline (usually July–August).</span>
+                                </div>
+                            </li>
+                            <li>
+                                <i class="fa fa-hand-holding-usd ir-icon"></i>
+                                <div>
+                                    <strong>Relief Grants</strong>
+                                    <span>Financial assistance in cases of extreme hardship, serious illness, or death of the veteran. Apply through the nearest Navy unit or directly to INBA HQ.</span>
+                                </div>
+                            </li>
+                            <li>
+                                <i class="fa fa-female ir-icon"></i>
+                                <div>
+                                    <strong>Navy Wives Welfare Association (NWWA)</strong>
+                                    <span>Welfare programs, skill development and assistance for families of veterans.</span>
+                                </div>
+                            </li>
+                            <li>
+                                <i class="fa fa-home ir-icon"></i>
+                                <div>
+                                    <strong>Navy Veterans' Holiday Homes</strong>
+                                    <span>Holiday homes available at select stations for veterans. Booking through INBA — advance reservation recommended.</span>
+                                </div>
+                            </li>
+                            <li>
+                                <i class="fa fa-briefcase ir-icon"></i>
+                                <div>
+                                    <strong>Resettlement &amp; Employment Assistance</strong>
+                                    <span>Job placement support, resettlement courses and second career guidance for veterans.</span>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="info-card">
+                    <div class="info-card-header" onclick="toggleCard(this)">
+                        <span class="card-title"><i class="fa fa-phone-alt" style="color:var(--primary);"></i> INBA Contact Details</span>
+                        <i class="fa fa-chevron-down toggle"></i>
+                    </div>
+                    <div class="info-card-body">
+                        <ul class="phone-list">
+                            <li>
+                                <span class="ph-label">INBA Secretary (by post)<small>Naval Headquarters, A-124, Sena Bhawan, New Delhi – 110011</small></span>
+                                <span class="ph-num"><i class="fa fa-envelope"></i> Postal</span>
+                            </li>
+                            <li>
+                                <span class="ph-label">DESA (handles INBA &amp; veterans matters)<small>Chanakya Bhavan, New Delhi</small></span>
+                                <a href="tel:01124121068" class="ph-num"><i class="fa fa-phone"></i> 011-2412-1068</a>
+                            </li>
+                        </ul>
+                        <ul class="info-rows mt-2">
+                            <li>
+                                <i class="fa fa-external-link-alt ir-icon"></i>
+                                <div>
+                                    <strong>INBA Official Website</strong>
+                                    <a href="https://indiannavy.nic.in/node/5154" target="_blank" rel="noopener">indiannavy.nic.in → INBA</a>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ── WELFARE ── -->
+            <section class="info-section" id="welfare">
+                <p class="section-label">Support Services</p>
+                <h2 class="section-heading">
+                    <span class="icon-teal"><i class="fa fa-hands-helping"></i></span>
+                    Welfare Services
+                </h2>
+
+                <div class="info-card open">
+                    <div class="info-card-header" onclick="toggleCard(this)">
+                        <span class="card-title"><i class="fa fa-balance-scale" style="color:#007070;"></i> Sainik Boards &amp; Legal Aid</span>
+                        <i class="fa fa-chevron-up toggle"></i>
+                    </div>
+                    <div class="info-card-body">
+                        <ul class="info-rows">
+                            <li>
+                                <i class="fa fa-map-pin ir-icon"></i>
+                                <div>
+                                    <strong>Zila Sainik Board (ZSB)</strong>
+                                    <span>Your first point of contact for welfare matters — pension issues, medical, identity cards, employment. Locate your district's ZSB at <a href="https://ksb.gov.in" target="_blank" rel="noopener">ksb.gov.in</a>.</span>
+                                </div>
+                            </li>
+                            <li>
+                                <i class="fa fa-building ir-icon"></i>
+                                <div>
+                                    <strong>Rajya Sainik Board (RSB)</strong>
+                                    <span>State-level body for escalation of welfare grievances above ZSB level.</span>
+                                </div>
+                            </li>
+                            <li>
+                                <i class="fa fa-gavel ir-icon"></i>
+                                <div>
+                                    <strong>Armed Forces Tribunal (AFT)</strong>
+                                    <span>For service-related disputes and appeals. <a href="https://aftdelhi.nic.in" target="_blank" rel="noopener">aftdelhi.nic.in</a></span>
+                                </div>
+                            </li>
+                            <li>
+                                <i class="fa fa-hands ir-icon"></i>
+                                <div>
+                                    <strong>Kendriya Sainik Board (KSB)</strong>
+                                    <span>National apex body for ESM welfare. Portal: <a href="https://ksb.gov.in" target="_blank" rel="noopener">ksb.gov.in</a></span>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="info-card">
+                    <div class="info-card-header" onclick="toggleCard(this)">
+                        <span class="card-title"><i class="fa fa-home" style="color:#007070;"></i> Housing &amp; Resettlement</span>
+                        <i class="fa fa-chevron-down toggle"></i>
+                    </div>
+                    <div class="info-card-body">
+                        <ul class="info-rows">
+                            <li>
+                                <i class="fa fa-key ir-icon"></i>
+                                <div>
+                                    <strong>AWHO (Army Welfare Housing Organisation)</strong>
+                                    <span>Housing schemes open to all three services. <a href="https://awhosena.in" target="_blank" rel="noopener">awhosena.in</a></span>
+                                </div>
+                            </li>
+                            <li>
+                                <i class="fa fa-tools ir-icon"></i>
+                                <div>
+                                    <strong>Resettlement Training (DGR)</strong>
+                                    <span>Resettlement courses, self-employment schemes and CNG pump/petrol pump allotments for ESM. <a href="https://dgrindia.gov.in" target="_blank" rel="noopener">dgrindia.gov.in</a></span>
+                                </div>
+                            </li>
+                            <li>
+                                <i class="fa fa-briefcase ir-icon"></i>
+                                <div>
+                                    <strong>ESM Job Portal</strong>
+                                    <span>Job listings and placement assistance: <a href="https://ksb.gov.in" target="_blank" rel="noopener">ksb.gov.in → Employment</a></span>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ── CIRCULARS ── -->
+            <section class="info-section" id="circulars">
+                <p class="section-label">Latest Notices</p>
+                <h2 class="section-heading">
+                    <span class="icon-purple"><i class="fa fa-file-alt"></i></span>
+                    Circulars &amp; Updates
+                </h2>
+
+                <div class="notice-box notice-blue mb-3">
+                    <i class="fa fa-info-circle"></i>
+                    <p>This section will carry batch-shared circulars, policy orders and updates as received. Members with relevant documents are encouraged to share via the batch coordinator.</p>
+                </div>
+
+                <div class="info-card open">
+                    <div class="info-card-header" onclick="toggleCard(this)">
+                        <span class="card-title"><i class="fa fa-file-alt" style="color:#643296;"></i> Shared by Batch Members</span>
+                        <i class="fa fa-chevron-up toggle"></i>
+                    </div>
+                    <div class="info-card-body">
+                        <ul class="info-rows">
+                            <li>
+                                <i class="fa fa-folder-open ir-icon"></i>
+                                <div>
+                                    <strong>No circulars uploaded yet</strong>
+                                    <span>Share a circular or policy update with the batch coordinator to have it listed here.</span>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="info-card">
+                    <div class="info-card-header" onclick="toggleCard(this)">
+                        <span class="card-title"><i class="fa fa-link" style="color:#643296;"></i> Official Sources to Bookmark</span>
+                        <i class="fa fa-chevron-down toggle"></i>
+                    </div>
+                    <div class="info-card-body">
+                        <ul class="info-rows">
+                            <li>
+                                <i class="fa fa-external-link-alt ir-icon"></i>
+                                <div>
+                                    <strong>Indian Navy Official Site</strong>
+                                    <a href="https://indiannavy.nic.in" target="_blank" rel="noopener">indiannavy.nic.in</a>
+                                </div>
+                            </li>
+                            <li>
+                                <i class="fa fa-external-link-alt ir-icon"></i>
+                                <div>
+                                    <strong>Ministry of Defence — ESM</strong>
+                                    <a href="https://desw.gov.in" target="_blank" rel="noopener">desw.gov.in</a>
+                                </div>
+                            </li>
+                            <li>
+                                <i class="fa fa-external-link-alt ir-icon"></i>
+                                <div>
+                                    <strong>PCDA (Pensions) Circulars</strong>
+                                    <a href="https://pcdapension.nic.in" target="_blank" rel="noopener">pcdapension.nic.in</a>
+                                </div>
+                            </li>
+                            <li>
+                                <i class="fa fa-external-link-alt ir-icon"></i>
+                                <div>
+                                    <strong>ECHS Circulars</strong>
+                                    <a href="https://echs.gov.in" target="_blank" rel="noopener">echs.gov.in → Circulars</a>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ── CONTRIBUTE CTA ── -->
+            <div class="contribute-box">
+                <h5><i class="fa fa-share-alt me-2"></i> Help Keep This Page Updated</h5>
+                <p>If you have a useful number, a policy update, a circular, or any information that would benefit your fellow veterans — please share it with the batch coordinator so it can be added here.</p>
+                <a href="contact.html" class="btn-contribute"><i class="fa fa-envelope"></i> Share Information</a>
+            </div>
+
+        </main>
+    </div>
+</div>
+
+<div id="footer-placeholder"></div>
+<script src="js/footer.js?v=20261201b"></script>
+
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.1/jquery.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="lib/wow/wow.js"></script>
+<script src="lib/easing/easing.min.js"></script>
+<script src="lib/waypoints/waypoints.min.js"></script>
+<script src="lib/owlcarousel/owl.carousel.min.js"></script>
+<script src="js/main.js?v=20261201b"></script>
+
+<script>
+/* ─── Accordion toggle ─── */
+function toggleCard(header) {
+    var card = header.closest('.info-card');
+    var icon = header.querySelector('.toggle');
+    var body = card.querySelector('.info-card-body');
+    var isOpen = card.classList.contains('open');
+    card.classList.toggle('open', !isOpen);
+    icon.classList.toggle('fa-chevron-up', !isOpen);
+    icon.classList.toggle('fa-chevron-down', isOpen);
+}
+
+/* ─── Active sidebar link on scroll ─── */
+var sections = document.querySelectorAll('.info-section');
+var navLinks = document.querySelectorAll('.cat-nav a, .cat-nav-mobile a');
+
+function updateActiveNav() {
+    var scrollY = window.scrollY + 120;
+    var current = '';
+    sections.forEach(function(s) {
+        if (scrollY >= s.offsetTop) current = s.id;
+    });
+    navLinks.forEach(function(a) {
+        a.classList.toggle('active', a.getAttribute('href') === '#' + current);
+    });
+}
+window.addEventListener('scroll', updateActiveNav, { passive: true });
+updateActiveNav();
+
+/* ─── Smooth scroll for anchor links ─── */
+document.querySelectorAll('a[href^="#"]').forEach(function(a) {
+    a.addEventListener('click', function(e) {
+        var target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+            e.preventDefault();
+            target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+    });
+});
+</script>
+
+</body>
+</html>
