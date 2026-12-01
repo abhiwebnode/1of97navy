@@ -3,7 +3,7 @@ Allow: /
 Disallow: /backup/
 Disallow: /apps-script/
 Disallow: /maintenance.html
-Disallow: /offlinex.html
+Disallow: /offline.html
 Disallow: /profile.html
 Disallow: /zohoverify/
 
