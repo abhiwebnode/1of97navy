@@ -12,13 +12,20 @@
 // Later changes: Deploy → Manage deployments → ✏️ → Version: New version
 // (keeps the same URL).
 //
+// One-time: Function drop-down → setupApprovedColumn → Run. It adds an
+// "Approved" column and fills Yes for every existing entry. After that, new
+// form entries can only log in once someone types Yes (or picks it from the
+// drop-down) in their Approved cell.
+//
 // How it works:
 //   action=login     &token=<Google sign-in token>
 //       → checks the token with Google and that the email is in the
-//         directory; returns { member: true, session } or { member: false }.
+//         directory with Approved = Yes; returns { member: true, session },
+//         { member: false, pending: true } (entry not yet approved) or
+//         { member: false } (not in the directory).
 //   action=directory &session=<session>
-//       → returns { csv } (the directory tab as CSV) only for a valid session
-//         whose email is still in the directory; else { error: 'session' }.
+//       → returns { csv } (approved entries only) for a valid session whose
+//         email is still an approved member; else { error: 'session' }.
 // Sessions last 30 days and are signed with a secret kept in this script's
 // properties (created automatically; never sent anywhere).
 // ════════════════════════════════════════════════════════════════════
@@ -54,7 +61,9 @@ function login_(token) {
     var user = verifyGoogleToken_(token);
     if (!user) return { error: 'token' };
     var table = readDirectory_();
-    if (!isMember_(table, user.email)) return { member: false, email: user.email };
+    var status = memberStatus_(table, user.email);
+    if (status === 'pending') return { member: false, pending: true };
+    if (status !== 'approved') return { member: false };
     return { member: true, session: makeSession_(user.email) };
 }
 
@@ -63,33 +72,87 @@ function directory_(session) {
     var email = checkSession_(session);
     if (!email) return { error: 'session' };
     var table = readDirectory_();
-    if (!isMember_(table, email)) return { error: 'session' }; // removed from directory
-    return { csv: toCsv_(table) };
+    if (memberStatus_(table, email) !== 'approved') return { error: 'session' }; // removed or unapproved
+    return { csv: toCsv_(approvedOnly_(table)) };
 }
 
 // ── Helpers ──────────────────────────────────────────────────────────
-function readDirectory_() {
+function directorySheet_() {
     var sheets = SpreadsheetApp.getActiveSpreadsheet().getSheets();
     for (var i = 0; i < sheets.length; i++) {
-        if (sheets[i].getSheetId() === DIRECTORY_SHEET_ID) {
-            return sheets[i].getDataRange().getDisplayValues();
-        }
+        if (sheets[i].getSheetId() === DIRECTORY_SHEET_ID) return sheets[i];
     }
     throw new Error('Directory tab not found — check DIRECTORY_SHEET_ID');
 }
 
-function isMember_(table, email) {
-    if (!email || !table.length) return false;
-    var headers = table[0], col = -1;
+function readDirectory_() {
+    return directorySheet_().getDataRange().getDisplayValues();
+}
+
+// Index of the first header containing `word` (case-insensitive), or -1
+function findCol_(headers, word) {
     for (var i = 0; i < headers.length; i++) {
-        if (String(headers[i]).toLowerCase().indexOf('email') !== -1) { col = i; break; }
+        if (String(headers[i]).toLowerCase().indexOf(word) !== -1) return i;
     }
-    if (col < 0) return false;
+    return -1;
+}
+
+function isYes_(v) {
+    return /^(yes|y|approved|true)$/i.test(String(v).trim());
+}
+
+// 'approved', 'pending' (in the directory but not approved) or 'none'.
+// If there is no Approved column at all, nobody is approved (fail closed).
+function memberStatus_(table, email) {
+    if (!email || !table.length) return 'none';
+    var emailCol = findCol_(table[0], 'email');
+    var apprCol  = findCol_(table[0], 'approved');
+    if (emailCol < 0) return 'none';
     email = String(email).trim().toLowerCase();
+    var found = false;
     for (var r = 1; r < table.length; r++) {
-        if (String(table[r][col]).trim().toLowerCase() === email) return true;
+        if (String(table[r][emailCol]).trim().toLowerCase() === email) {
+            found = true;
+            if (apprCol >= 0 && isYes_(table[r][apprCol])) return 'approved';
+        }
     }
-    return false;
+    return found ? 'pending' : 'none';
+}
+
+// Header row + approved rows only (unapproved / spam entries are never shown)
+function approvedOnly_(table) {
+    var apprCol = findCol_(table[0], 'approved');
+    if (apprCol < 0) return [table[0]];
+    return [table[0]].concat(table.slice(1).filter(function (row) {
+        return isYes_(row[apprCol]);
+    }));
+}
+
+// ── One-time setup: add "Approved" column, mark all existing entries Yes ──
+function setupApprovedColumn() {
+    var sh = directorySheet_();
+    var lastCol = sh.getLastColumn(), lastRow = sh.getLastRow();
+    var headers = sh.getRange(1, 1, 1, lastCol).getDisplayValues()[0];
+    var col = findCol_(headers, 'approved');
+    if (col < 0) {
+        col = lastCol;                              // new column at the end
+        sh.getRange(1, col + 1).setValue('Approved');
+    }
+    if (lastRow > 1) {
+        var rng  = sh.getRange(2, col + 1, lastRow - 1, 1);
+        var vals = rng.getValues();
+        for (var i = 0; i < vals.length; i++) {
+            if (!String(vals[i][0]).trim()) vals[i][0] = 'Yes';
+        }
+        rng.setValues(vals);
+    }
+    // Yes / No drop-down for future entries
+    sh.getRange(2, col + 1, sh.getMaxRows() - 1, 1).setDataValidation(
+        SpreadsheetApp.newDataValidation()
+            .requireValueInList(['Yes', 'No'], true)
+            .setAllowInvalid(true)
+            .build());
+    console.log('Approved column ready: ' + Math.max(lastRow - 1, 0) + ' existing entries marked Yes.');
 }
 
 function toCsv_(table) {

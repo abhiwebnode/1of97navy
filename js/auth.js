@@ -117,6 +117,9 @@ var NavAuth = (function () {
                 if (d && d.member === true && d.session) {
                     try { localStorage.setItem(SESSION_KEY, d.session); } catch (e) {}
                     callback(true);
+                } else if (d && d.member === false && d.pending) {
+                    alert('Your directory entry is waiting for approval by the batch admin. ' +
+                          'You will be able to log in once it is approved.');
                 } else if (d && d.member === false) {
                     callback(false);
                 } else {
