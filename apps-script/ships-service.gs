@@ -127,3 +127,10 @@ function doPost(e) {
         lock.releaseLock();
     }
 }
+
+// Run this once from the editor (function drop-down → authorizeOnce → Run)
+// to make Google ask for the "connect to an external service" permission
+// that the sign-in check needs. Deploying alone does not ask for it.
+function authorizeOnce() {
+    UrlFetchApp.fetch('https://www.google.com');
+}
