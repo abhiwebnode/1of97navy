@@ -13,7 +13,8 @@
     
     
     // Initiate the wowjs
-    new WOW().init();
+    // Each plugin is only used if the page loaded it (e.g. Gallery has no carousel)
+    if (typeof WOW === 'function') new WOW().init();
 
 
     // Fixed Navbar
@@ -49,7 +50,7 @@
 
 
     // Causes progress
-    $('.causes-progress').waypoint(function () {
+    if ($.fn.waypoint) $('.causes-progress').waypoint(function () {
         $('.progress .progress-bar').each(function () {
             $(this).css("width", $(this).attr("aria-valuenow") + '%');
         });
@@ -57,7 +58,7 @@
 
 
     // Testimonials carousel
-    $(".testimonial-carousel").owlCarousel({
+    if ($.fn.owlCarousel) $(".testimonial-carousel").owlCarousel({
         autoplay: false,
         smartSpeed: 1000,
         center: true,
