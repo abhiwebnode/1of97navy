@@ -81,7 +81,7 @@
         <div class="copyright mt-5 pt-3 text-center text-white-50 small">\
             <p class="mb-0">\
                 &copy; ' + year + ' Indian Navy 1/97 Batch. All rights reserved. |\
-                Built by <a href="' + burl + '" target="_blank" class="text-white-50">' + bname + '</a>\
+                Built by <a href="' + burl + '" target="_blank" rel="noopener noreferrer" class="text-white-50">' + bname + '</a>\
                 for the 1/97 Batch.\
             </p>\
             <p class="mb-0 mt-2">\
