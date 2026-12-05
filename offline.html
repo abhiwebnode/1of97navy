@@ -86,6 +86,30 @@
     }
     button:hover { opacity: 0.9; }
     .btn-secondary { background: transparent; border: 1px solid #D4AF37; color: #D4AF37; }
+
+    /* ── Game tabs ── */
+    .tabs { display: flex; gap: 6px; justify-content: center; margin-top: 8px; }
+    .tab { flex: 1; max-width: 190px; padding: 9px 10px; font-size: 0.85rem; background: transparent;
+           border: 1px solid rgba(212,175,55,0.5); color: #D4AF37; border-radius: 8px 8px 0 0; }
+    .tab.active { background: #D4AF37; color: #0B1D3A; }
+    .tabs + .arcade-card { margin-top: 0; border-top-left-radius: 0; border-top-right-radius: 0; }
+
+    /* ── Signal Flags Memory ── */
+    .flags-stats { display: flex; justify-content: space-between; font-size: 0.85rem; font-weight: 700; margin-bottom: 8px; }
+    .flags-stats .best { color: #D4AF37; }
+    .board { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; max-width: 360px; margin: 0 auto; }
+    .card { position: relative; aspect-ratio: 3 / 2.4; padding: 0; background: none; border: none; perspective: 600px; cursor: pointer; }
+    .card-inner { position: absolute; inset: 0; transition: transform 0.35s; transform-style: preserve-3d; }
+    .card.flipped .card-inner, .card.matched .card-inner { transform: rotateY(180deg); }
+    .face { position: absolute; inset: 0; border-radius: 8px; backface-visibility: hidden; -webkit-backface-visibility: hidden;
+            display: flex; align-items: center; justify-content: center; }
+    .back { background: #123a6e; border: 2px solid rgba(212,175,55,0.6); font-size: 1.4rem; color: #D4AF37; }
+    .front { background: #f4f6fa; transform: rotateY(180deg); padding: 6px; border: 2px solid #D4AF37; }
+    .front svg { width: 100%; height: auto; display: block; }
+    .card.matched .front { box-shadow: 0 0 0 3px #7CFC9A inset; }
+    .flag-info { min-height: 64px; margin-top: 10px; font-size: 0.85rem; color: #E0E0E0; line-height: 1.4; }
+    .flag-info b { color: #D4AF37; }
+    .win { color: #7CFC9A; font-weight: 700; }
   </style>
 </head>
 <body>
@@ -99,16 +123,28 @@
     <p>You are currently offline. Check your internet connection to rejoin the 1/97 Batch portal.</p>
     <p class="motto">"Together in Service. Together for Life."</p>
 
-    <div class="arcade-card">
+    <div class="tabs">
+      <button class="tab active" id="tabShip" onclick="showGame('ship')">🚢 Steer the Ship</button>
+      <button class="tab" id="tabFlags" onclick="showGame('flags')">🚩 Signal Flags</button>
+    </div>
+
+    <div class="arcade-card" id="panelShip">
       <div class="arcade-title">⚓ Steer the Ship ⚓</div>
       <canvas id="gameCanvas" aria-label="Steer the Ship game"></canvas>
       <div class="controls-hint">Tap the <b>left</b> or <b>right</b> side to change lane (or use ← → keys).<br>
         Dodge mines &amp; rocks · Collect ⚓ anchors and 🎖️ medals</div>
     </div>
 
+    <div class="arcade-card" id="panelFlags" style="display:none;">
+      <div class="arcade-title">🚩 Signal Flags Memory 🚩</div>
+      <div class="flags-stats"><span id="flagMoves">Moves: 0</span><span id="flagPairs">Pairs: 0 / 8</span><span class="best" id="flagBest">Best: –</span></div>
+      <div class="board" id="board"></div>
+      <div class="flag-info" id="flagInfo">Tap two cards to find matching international signal flags.</div>
+    </div>
+
     <div class="btn-wrap">
       <button onclick="window.location.reload()">Retry Connection</button>
-      <button class="btn-secondary" onclick="startGame()">Restart Game</button>
+      <button class="btn-secondary" onclick="restartCurrent()">Restart Game</button>
     </div>
   </div>
 
@@ -346,7 +382,7 @@
   let last = performance.now();
   function loop(now) {
     const dt = Math.min(0.05, (now - last) / 1000); last = now;
-    if (!document.hidden) { update(dt); draw(); }
+    if (!document.hidden && !window.shipPaused) { update(dt); draw(); }
     requestAnimationFrame(loop);
   }
   requestAnimationFrame(loop);
@@ -355,6 +391,113 @@
   function checkOnline() { document.getElementById('onlineBanner').style.display = navigator.onLine ? 'block' : 'none'; }
   window.addEventListener('online', checkOnline);
   window.addEventListener('offline', checkOnline);
+})();
+</script>
+
+<script>
+// ══════════════ Signal Flags Memory ══════════════
+(function () {
+  // International Code of Signals — single-letter flags and their meanings
+  const B = '#1f4fa8', R = '#d12a2a', Y = '#f2c200', K = '#111', Wt = '#fff';
+  const rect = (x, y, w, h, c) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${c}"/>`;
+  const FLAGS = {
+    A: ['Alfa', 'I have a diver down; keep well clear at slow speed.',
+        rect(0,0,60,40,Wt) + `<polygon points="30,0 60,0 46,20 60,40 30,40" fill="${B}"/>`],
+    B: ['Bravo', 'I am taking in, discharging or carrying dangerous goods.',
+        `<polygon points="0,0 60,0 46,20 60,40 0,40" fill="${R}"/>`],
+    C: ['Charlie', 'Yes — affirmative.',
+        rect(0,0,60,8,B) + rect(0,8,60,8,Wt) + rect(0,16,60,8,R) + rect(0,24,60,8,Wt) + rect(0,32,60,8,B)],
+    D: ['Delta', 'Keep clear of me; I am manoeuvring with difficulty.',
+        rect(0,0,60,10,Y) + rect(0,10,60,20,B) + rect(0,30,60,10,Y)],
+    E: ['Echo', 'I am altering my course to starboard.', rect(0,0,60,20,B) + rect(0,20,60,20,R)],
+    F: ['Foxtrot', 'I am disabled; communicate with me.',
+        rect(0,0,60,40,Wt) + `<polygon points="30,2 58,20 30,38 2,20" fill="${R}"/>`],
+    H: ['Hotel', 'I have a pilot on board.', rect(0,0,30,40,Wt) + rect(30,0,30,40,R)],
+    I: ['India', 'I am altering my course to port.', rect(0,0,60,40,Y) + `<circle cx="30" cy="20" r="10" fill="${K}"/>`],
+    J: ['Juliett', 'I am on fire and have dangerous cargo on board; keep well clear of me.',
+        rect(0,0,60,13.34,B) + rect(0,13.33,60,13.34,Wt) + rect(0,26.66,60,13.34,B)],
+    K: ['Kilo', 'I wish to communicate with you.', rect(0,0,30,40,Y) + rect(30,0,30,40,B)],
+    M: ['Mike', 'My vessel is stopped and making no way through the water.',
+        rect(0,0,60,40,B) + `<path d="M0,0 L60,40 M60,0 L0,40" stroke="${Wt}" stroke-width="7"/>`],
+    N: ['November', 'No — negative.', (function () { let o = ''; for (let r = 0; r < 4; r++) for (let c = 0; c < 4; c++) o += rect(c*15, r*10, 15, 10, (r + c) % 2 ? Wt : B); return o; })()],
+    P: ['Papa', 'In harbour: all persons should report on board as the vessel is about to proceed to sea.',
+        rect(0,0,60,40,B) + rect(20,13.33,20,13.34,Wt)],
+    Q: ['Quebec', 'My vessel is healthy and I request free pratique.', rect(0,0,60,40,Y)],
+    S: ['Sierra', 'I am operating astern propulsion.', rect(0,0,60,40,Wt) + rect(20,13.33,20,13.34,B)],
+    V: ['Victor', 'I require assistance.',
+        rect(0,0,60,40,Wt) + `<path d="M0,0 L60,40 M60,0 L0,40" stroke="${R}" stroke-width="7"/>`],
+    W: ['Whiskey', 'I require medical assistance.', rect(0,0,60,40,B) + rect(6,6,48,28,Wt) + rect(14,12,32,16,R)],
+    X: ['X-ray', 'Stop carrying out your intentions and watch for my signals.',
+        rect(0,0,60,40,Wt) + rect(25,0,10,40,B) + rect(0,15,60,10,B)]
+  };
+  const svg = (k) => `<svg viewBox="0 0 60 40" role="img" aria-label="${FLAGS[k][0]} flag">${FLAGS[k][2]}<rect x="0.5" y="0.5" width="59" height="39" fill="none" stroke="#9aa3ad" stroke-width="1"/></svg>`;
+
+  const board = document.getElementById('board'), info = document.getElementById('flagInfo');
+  const movesEl = document.getElementById('flagMoves'), pairsEl = document.getElementById('flagPairs'), bestEl = document.getElementById('flagBest');
+  let first = null, lock = false, moves = 0, pairs = 0, best = 0;
+  try { best = parseInt(localStorage.getItem('navy_flags_best'), 10) || 0; } catch (e) {}
+  const showBest = () => { bestEl.textContent = 'Best: ' + (best ? best + ' moves' : '–'); };
+
+  function shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+
+  window.newFlagsGame = function () {
+    const keys = shuffle(Object.keys(FLAGS)).slice(0, 8);
+    const deck = shuffle(keys.concat(keys));
+    board.innerHTML = '';
+    first = null; lock = false; moves = 0; pairs = 0;
+    movesEl.textContent = 'Moves: 0'; pairsEl.textContent = 'Pairs: 0 / 8'; showBest();
+    info.innerHTML = 'Tap two cards to find matching international signal flags.';
+    deck.forEach(function (k) {
+      const c = document.createElement('button');
+      c.className = 'card'; c.dataset.key = k; c.setAttribute('aria-label', 'Hidden card');
+      c.innerHTML = '<div class="card-inner"><div class="face back">⚓</div><div class="face front">' + svg(k) + '</div></div>';
+      c.addEventListener('click', function () { flip(c); });
+      board.appendChild(c);
+    });
+  };
+
+  function flip(c) {
+    if (lock || c === first || c.classList.contains('matched')) return;
+    c.classList.add('flipped'); c.setAttribute('aria-label', FLAGS[c.dataset.key][0] + ' flag');
+    if (!first) { first = c; return; }
+    moves++; movesEl.textContent = 'Moves: ' + moves;
+    const a = first; first = null;
+    if (a.dataset.key === c.dataset.key) {
+      a.classList.add('matched'); c.classList.add('matched');
+      pairs++; pairsEl.textContent = 'Pairs: ' + pairs + ' / 8';
+      const f = FLAGS[c.dataset.key];
+      info.innerHTML = '<b>' + f[0] + ' (' + c.dataset.key + ')</b> — ' + f[1];
+      if (pairs === 8) {
+        const isBest = !best || moves < best;
+        if (isBest) { best = moves; try { localStorage.setItem('navy_flags_best', String(best)); } catch (e) {} showBest(); }
+        info.innerHTML = '<span class="win">⚓ All flags matched in ' + moves + ' moves!' + (isBest ? ' New best!' : '') + '</span><br>Tap <b>Restart Game</b> to play again.';
+      }
+    } else {
+      lock = true;
+      setTimeout(function () {
+        a.classList.remove('flipped'); c.classList.remove('flipped');
+        a.setAttribute('aria-label', 'Hidden card'); c.setAttribute('aria-label', 'Hidden card');
+        lock = false;
+      }, 900);
+    }
+  }
+
+  // ── Tabs ──
+  let current = 'ship';
+  window.showGame = function (g) {
+    current = g;
+    document.getElementById('panelShip').style.display = g === 'ship' ? '' : 'none';
+    document.getElementById('panelFlags').style.display = g === 'flags' ? '' : 'none';
+    document.getElementById('tabShip').classList.toggle('active', g === 'ship');
+    document.getElementById('tabFlags').classList.toggle('active', g === 'flags');
+    window.shipPaused = g !== 'ship';
+    try { localStorage.setItem('navy_offline_game', g); } catch (e) {}
+  };
+  window.restartCurrent = function () { if (current === 'flags') newFlagsGame(); else startGame(); };
+
+  newFlagsGame();
+  let saved = 'ship'; try { saved = localStorage.getItem('navy_offline_game') || 'ship'; } catch (e) {}
+  showGame(saved === 'flags' ? 'flags' : 'ship');
 })();
 </script>
 </body>

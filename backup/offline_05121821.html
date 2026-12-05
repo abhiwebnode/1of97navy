@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <title>Offline | Indian Navy 1/97</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background-color: #0B1D3A;
+      color: #FFFFFF;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      text-align: center;
+      padding: 16px;
+    }
+    .container { max-width: 420px; width: 100%; }
+    h1 { color: #D4AF37; margin-bottom: 8px; font-size: 1.4rem; }
+    p { color: #E0E0E0; line-height: 1.5; font-size: 0.9rem; margin-bottom: 6px; }
+    .motto { color: #D4AF37; font-style: italic; font-size: 0.85rem; margin-bottom: 12px; }
+
+    .online-banner {
+      display: none;
+      background: #1f7a3a;
+      border-radius: 8px;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+      font-size: 0.9rem;
+    }
+    .online-banner button { margin-left: 8px; padding: 6px 12px; }
+
+    .arcade-card {
+      background: rgba(255, 255, 255, 0.05);
+      border: 2px solid #D4AF37;
+      border-radius: 12px;
+      padding: 12px;
+      margin-top: 8px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+    }
+    .arcade-title {
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #D4AF37;
+      margin-bottom: 8px;
+    }
+    canvas {
+      background: #0d2a52;
+      border: 1px solid rgba(212, 175, 55, 0.4);
+      border-radius: 8px;
+      width: 100%;
+      max-width: 360px;
+      aspect-ratio: 3 / 4;
+      display: block;
+      margin: 0 auto;
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .controls-hint { font-size: 0.78rem; color: #94A3B8; margin-top: 8px; }
+
+    .btn-wrap {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      margin-top: 14px;
+      flex-wrap: wrap;
+    }
+    button {
+      padding: 10px 20px;
+      background: #D4AF37;
+      color: #0B1D3A;
+      font-weight: bold;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      transition: opacity 0.2s;
+    }
+    button:hover { opacity: 0.9; }
+    .btn-secondary { background: transparent; border: 1px solid #D4AF37; color: #D4AF37; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="online-banner" id="onlineBanner">
+      ✅ You're back online!
+      <button onclick="window.location.reload()">Return to site</button>
+    </div>
+
+    <h1>Connection Lost, Not Brotherhood</h1>
+    <p>You are currently offline. Check your internet connection to rejoin the 1/97 Batch portal.</p>
+    <p class="motto">"Together in Service. Together for Life."</p>
+
+    <div class="arcade-card">
+      <div class="arcade-title">⚓ Steer the Ship ⚓</div>
+      <canvas id="gameCanvas" aria-label="Steer the Ship game"></canvas>
+      <div class="controls-hint">Tap the <b>left</b> or <b>right</b> side to change lane (or use ← → keys).<br>
+        Dodge mines &amp; rocks · Collect ⚓ anchors and 🎖️ medals</div>
+    </div>
+
+    <div class="btn-wrap">
+      <button onclick="window.location.reload()">Retry Connection</button>
+      <button class="btn-secondary" onclick="startGame()">Restart Game</button>
+    </div>
+  </div>
+
+<script>
+(function () {
+  // ── Setup: fixed game size, scaled sharply for the screen ───────────
+  const W = 360, H = 480, LANES = 3, LANE_W = W / LANES;
+  const canvas = document.getElementById('gameCanvas');
+  const ctx = canvas.getContext('2d');
+  const dpr = Math.min(window.devicePixelRatio || 1, 3);
+  canvas.width = W * dpr; canvas.height = H * dpr;
+  ctx.scale(dpr, dpr);
+
+  const SHIP_Y = H - 90, SHIP_W = 34, SHIP_H = 64;
+  let state, best = 0;
+  try { best = parseInt(localStorage.getItem('navy_ship_best'), 10) || 0; } catch (e) {}
+
+  function laneX(l) { return LANE_W * l + LANE_W / 2; }
+
+  function newState(mode) {
+    return {
+      mode: mode,                 // 'ready' | 'play' | 'over'
+      lane: 1, shipX: laneX(1),
+      lives: 3, invuln: 0,
+      score: 0, time: 0,
+      speed: 150,                 // pixels per second — starts gentle
+      spawnIn: 1.2,
+      items: [],                  // {type, lane, y}
+      wave: 0, flash: 0, popups: []
+    };
+  }
+  state = newState('ready');
+
+  // ── Controls: tap left/right half, or arrow keys ────────────────────
+  function steer(dir) {
+    if (state.mode !== 'play') { startGame(); return; }
+    state.lane = Math.max(0, Math.min(LANES - 1, state.lane + dir));
+  }
+  canvas.addEventListener('pointerdown', function (e) {
+    e.preventDefault();
+    const r = canvas.getBoundingClientRect();
+    steer(e.clientX - r.left < r.width / 2 ? -1 : 1);
+  });
+  window.addEventListener('keydown', function (e) {
+    if (['ArrowLeft', 'KeyA'].includes(e.code)) { e.preventDefault(); steer(-1); }
+    else if (['ArrowRight', 'KeyD'].includes(e.code)) { e.preventDefault(); steer(1); }
+    else if (['Space', 'Enter'].includes(e.code) && state.mode !== 'play') { e.preventDefault(); startGame(); }
+  });
+
+  window.startGame = function () { state = newState('play'); };
+
+  // ── Spawning: never block all lanes; always leave a way through ─────
+  function spawnRow() {
+    const hazards = state.time > 35 ? (Math.random() < 0.45 ? 2 : 1) : 1;
+    const lanes = [0, 1, 2].sort(function () { return Math.random() - 0.5; });
+    for (let i = 0; i < hazards; i++) {
+      state.items.push({ type: Math.random() < 0.6 ? 'mine' : 'rock', lane: lanes[i], y: -40 });
+    }
+    // sometimes a reward in a free lane
+    const free = lanes[hazards];
+    if (Math.random() < 0.55) {
+      state.items.push({ type: Math.random() < 0.18 ? 'medal' : 'anchor', lane: free, y: -40 });
+    }
+  }
+
+  // ── Update (time-based, so speed is the same on every phone) ────────
+  function update(dt) {
+    state.wave = (state.wave + dt * state.speed * 0.5) % 40;
+    const target = laneX(state.lane);
+    state.shipX += (target - state.shipX) * Math.min(1, dt * 14);   // smooth lane change
+    state.popups.forEach(function (p) { p.t += dt; p.y -= 30 * dt; });
+    state.popups = state.popups.filter(function (p) { return p.t < 0.8; });
+    if (state.flash > 0) state.flash -= dt;
+    if (state.mode !== 'play') return;
+
+    state.time += dt;
+    state.speed = Math.min(340, 150 + state.time * 4);               // gentle ramp, capped
+    state.score += dt * 2;                                           // points for distance
+    if (state.invuln > 0) state.invuln -= dt;
+
+    state.spawnIn -= dt;
+    if (state.spawnIn <= 0) {
+      spawnRow();
+      state.spawnIn = Math.max(0.75, 1.5 - state.time * 0.012) * (150 / state.speed) * 1.6;
+    }
+
+    const shipLane = Math.round((state.shipX - LANE_W / 2) / LANE_W);
+    for (let i = state.items.length - 1; i >= 0; i--) {
+      const it = state.items[i];
+      it.y += state.speed * dt;
+      const hit = it.lane === shipLane && it.y > SHIP_Y - SHIP_H / 2 - 14 && it.y < SHIP_Y + SHIP_H / 2 + 6;
+      if (hit) {
+        if (it.type === 'anchor' || it.type === 'medal') {
+          const pts = it.type === 'medal' ? 25 : 5;
+          state.score += pts;
+          state.popups.push({ x: laneX(it.lane), y: it.y, text: '+' + pts, t: 0 });
+          state.items.splice(i, 1); continue;
+        }
+        if (state.invuln <= 0) {
+          state.lives--; state.invuln = 1.6; state.flash = 0.25;
+          if (navigator.vibrate) { try { navigator.vibrate(120); } catch (e) {} }
+          state.items.splice(i, 1);
+          if (state.lives <= 0) gameOver();
+          continue;
+        }
+      }
+      if (it.y > H + 50) state.items.splice(i, 1);
+    }
+  }
+
+  function gameOver() {
+    state.mode = 'over';
+    const s = Math.floor(state.score);
+    state.newBest = s > best;
+    if (state.newBest) { best = s; try { localStorage.setItem('navy_ship_best', String(best)); } catch (e) {} }
+  }
+
+  // ── Drawing ──────────────────────────────────────────────────────────
+  function drawSea() {
+    const g = ctx.createLinearGradient(0, 0, 0, H);
+    g.addColorStop(0, '#0a2246'); g.addColorStop(1, '#123a6e');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    // lane markers (buoy lines)
+    ctx.strokeStyle = 'rgba(255,255,255,0.08)'; ctx.lineWidth = 2; ctx.setLineDash([14, 18]);
+    ctx.lineDashOffset = -state.wave;
+    for (let l = 1; l < LANES; l++) { ctx.beginPath(); ctx.moveTo(LANE_W * l, 0); ctx.lineTo(LANE_W * l, H); ctx.stroke(); }
+    ctx.setLineDash([]);
+    // little waves
+    ctx.strokeStyle = 'rgba(255,255,255,0.10)'; ctx.lineWidth = 1.5;
+    for (let y = -40 + state.wave; y < H; y += 40) {
+      for (let x = 20; x < W; x += 90) {
+        const ox = (y * 7) % 60;
+        ctx.beginPath(); ctx.arc(x + ox, y, 6, Math.PI * 1.1, Math.PI * 1.9); ctx.stroke();
+      }
+    }
+  }
+
+  function drawShip(x, y) {
+    if (state.invuln > 0 && Math.floor(state.invuln * 10) % 2 === 0) return;   // blink after a hit
+    // wake
+    ctx.fillStyle = 'rgba(255,255,255,0.18)';
+    ctx.beginPath(); ctx.moveTo(x - 12, y + SHIP_H / 2 - 4); ctx.lineTo(x + 12, y + SHIP_H / 2 - 4);
+    ctx.lineTo(x + 22, y + SHIP_H / 2 + 26); ctx.lineTo(x - 22, y + SHIP_H / 2 + 26); ctx.closePath(); ctx.fill();
+    // hull (top-down warship, bow pointing up)
+    ctx.fillStyle = '#9aa7b4'; ctx.strokeStyle = '#D4AF37'; ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(x, y - SHIP_H / 2);
+    ctx.quadraticCurveTo(x + SHIP_W / 2, y - SHIP_H / 6, x + SHIP_W / 2, y + SHIP_H / 3);
+    ctx.lineTo(x + SHIP_W / 2 - 4, y + SHIP_H / 2);
+    ctx.lineTo(x - SHIP_W / 2 + 4, y + SHIP_H / 2);
+    ctx.lineTo(x - SHIP_W / 2, y + SHIP_H / 3);
+    ctx.quadraticCurveTo(x - SHIP_W / 2, y - SHIP_H / 6, x, y - SHIP_H / 2);
+    ctx.closePath(); ctx.fill(); ctx.stroke();
+    // superstructure, gun, mast
+    ctx.fillStyle = '#5f6d7a'; ctx.fillRect(x - 9, y - 6, 18, 22);
+    ctx.fillStyle = '#D4AF37'; ctx.fillRect(x - 2, y - 24, 4, 12);
+    ctx.beginPath(); ctx.arc(x, y - 14, 5, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#ffffff'; ctx.fillRect(x - 1, y + 2, 2, 8);
+  }
+
+  function drawItem(it) {
+    const x = laneX(it.lane), y = it.y;
+    if (it.type === 'mine') {
+      ctx.strokeStyle = '#2b2b2b'; ctx.lineWidth = 4;
+      for (let a = 0; a < 8; a++) {
+        const an = a * Math.PI / 4;
+        ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + Math.cos(an) * 22, y + Math.sin(an) * 22); ctx.stroke();
+      }
+      ctx.fillStyle = '#1a1a1a'; ctx.beginPath(); ctx.arc(x, y, 16, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#ff4d4d'; ctx.beginPath(); ctx.arc(x, y, 4, 0, Math.PI * 2); ctx.fill();
+    } else if (it.type === 'rock') {
+      ctx.fillStyle = '#6b6257'; ctx.strokeStyle = '#3d3730'; ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(x - 24, y + 10); ctx.lineTo(x - 14, y - 16); ctx.lineTo(x + 2, y - 22);
+      ctx.lineTo(x + 20, y - 8); ctx.lineTo(x + 24, y + 12); ctx.lineTo(x, y + 20); ctx.closePath();
+      ctx.fill(); ctx.stroke();
+      ctx.strokeStyle = 'rgba(255,255,255,0.35)';
+      ctx.beginPath(); ctx.ellipse(x, y + 18, 30, 6, 0, 0, Math.PI * 2); ctx.stroke();
+    } else {
+      ctx.font = it.type === 'medal' ? '34px serif' : '30px serif';
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillText(it.type === 'medal' ? '🎖️' : '⚓', x, y);
+    }
+  }
+
+  function drawHud() {
+    ctx.textBaseline = 'alphabetic';
+    ctx.fillStyle = 'rgba(6,17,36,0.55)'; ctx.fillRect(0, 0, W, 34);
+    ctx.fillStyle = '#ffffff'; ctx.font = 'bold 16px "Segoe UI", sans-serif';
+    ctx.textAlign = 'left'; ctx.fillText('Score ' + Math.floor(state.score), 10, 23);
+    ctx.textAlign = 'center'; ctx.fillStyle = '#ff6b6b';
+    ctx.fillText('♥'.repeat(Math.max(0, state.lives)) + '♡'.repeat(3 - Math.max(0, state.lives)), W / 2, 23);
+    ctx.textAlign = 'right'; ctx.fillStyle = '#D4AF37'; ctx.fillText('Best ' + best, W - 10, 23);
+  }
+
+  function overlay(lines) {
+    ctx.fillStyle = 'rgba(11, 29, 58, 0.82)'; ctx.fillRect(0, 0, W, H);
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    let y = H / 2 - (lines.length - 1) * 18;
+    lines.forEach(function (l) {
+      ctx.fillStyle = l.c; ctx.font = l.f; ctx.fillText(l.t, W / 2, y); y += l.gap || 36;
+    });
+  }
+
+  function draw() {
+    drawSea();
+    state.items.forEach(drawItem);
+    drawShip(state.shipX, SHIP_Y);
+    state.popups.forEach(function (p) {
+      ctx.globalAlpha = 1 - p.t / 0.8; ctx.fillStyle = '#D4AF37'; ctx.font = 'bold 18px "Segoe UI", sans-serif';
+      ctx.textAlign = 'center'; ctx.fillText(p.text, p.x, p.y); ctx.globalAlpha = 1;
+    });
+    if (state.flash > 0) { ctx.fillStyle = 'rgba(255,60,60,' + (state.flash * 1.6) + ')'; ctx.fillRect(0, 0, W, H); }
+    drawHud();
+
+    if (state.mode === 'ready') {
+      overlay([
+        { t: '⚓ STEER THE SHIP ⚓', c: '#D4AF37', f: 'bold 22px "Segoe UI", sans-serif', gap: 44 },
+        { t: 'Tap LEFT or RIGHT side to change lane', c: '#ffffff', f: '15px "Segoe UI", sans-serif', gap: 26 },
+        { t: 'Avoid mines & rocks — you have 3 lives', c: '#ffffff', f: '15px "Segoe UI", sans-serif', gap: 26 },
+        { t: '⚓ = 5 points   ·   🎖️ = 25 points', c: '#ffffff', f: '15px "Segoe UI", sans-serif', gap: 48 },
+        { t: 'TAP TO SAIL', c: '#D4AF37', f: 'bold 20px "Segoe UI", sans-serif' }
+      ]);
+    } else if (state.mode === 'over') {
+      overlay([
+        { t: 'VOYAGE COMPLETE', c: '#D4AF37', f: 'bold 22px "Segoe UI", sans-serif', gap: 44 },
+        { t: 'Score: ' + Math.floor(state.score), c: '#ffffff', f: 'bold 28px "Segoe UI", sans-serif', gap: 38 },
+        { t: state.newBest ? '🏅 New best score!' : 'Best: ' + best, c: state.newBest ? '#7CFC9A' : '#cbd5e1', f: '16px "Segoe UI", sans-serif', gap: 48 },
+        { t: 'TAP TO SAIL AGAIN', c: '#D4AF37', f: 'bold 20px "Segoe UI", sans-serif' }
+      ]);
+    }
+  }
+
+  // ── Main loop (pauses when the tab is hidden) ────────────────────────
+  let last = performance.now();
+  function loop(now) {
+    const dt = Math.min(0.05, (now - last) / 1000); last = now;
+    if (!document.hidden) { update(dt); draw(); }
+    requestAnimationFrame(loop);
+  }
+  requestAnimationFrame(loop);
+
+  // ── Back online? Offer to return to the site ─────────────────────────
+  function checkOnline() { document.getElementById('onlineBanner').style.display = navigator.onLine ? 'block' : 'none'; }
+  window.addEventListener('online', checkOnline);
+  window.addEventListener('offline', checkOnline);
+})();
+</script>
+</body>
+</html>
